@@ -1,0 +1,13 @@
+MAP_MIN_X :: -8.0;
+MAP_MAX_X :: 8.0;
+MAP_MIN_Y :: -5.0;
+MAP_MAX_Y :: 5.0;
+
+clamp_to_map :: proc(player: Player) {
+    p := player.entity.local_position;
+    cx := clamp(p.x, MAP_MIN_X, MAP_MAX_X);
+    cy := clamp(p.y, MAP_MIN_Y, MAP_MAX_Y);
+    if cx != p.x || cy != p.y {
+        player.entity.set_local_position(v2{cx, cy});
+    }
+}

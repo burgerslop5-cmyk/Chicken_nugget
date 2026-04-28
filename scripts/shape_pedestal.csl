@@ -1,0 +1,25 @@
+Shape_Pedestal :: class : Interactable {
+    shape_index: int @ao_serialize;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Choose Shape");
+        this.required_hold_time = 0;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        new_shape: Nugget_Shape;
+        switch shape_index {
+            case 0: new_shape = .CIRCLE;
+            case 1: new_shape = .STAR;
+            case 2: new_shape = .HEART;
+            default: new_shape = .CIRCLE;
+        }
+        player.nugget_shape = new_shape;
+        Notifier.notify(player, "Nugget shape selected!");
+    }
+}

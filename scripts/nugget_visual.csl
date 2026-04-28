@@ -1,0 +1,39 @@
+spawn_nugget_visual :: proc(player: Player) {
+    e := Scene.create_entity();
+    sprite := e.add_component(Sprite_Renderer);
+    sprite.set_texture(get_nugget_texture(player.nugget_shape));
+    sprite.color = get_nugget_tint(player.nugget_color);
+    sprite.layer = 5;
+    sprite.scale = v2{1.2, 1.2};
+    player.nugget_entity = e;
+}
+
+update_nugget_visual :: proc(player: Player) {
+    if !#alive(player.nugget_entity) return;
+    p := player.entity.local_position;
+    bob := sin(get_time() * 3.0) * 0.1;
+    target_pos := v2{p.x, p.y + 1.8 + bob};
+    player.nugget_entity.set_local_position(target_pos);
+
+    sprite := player.nugget_entity.get_component(Sprite_Renderer);
+    sprite.set_texture(get_nugget_texture(player.nugget_shape));
+    sprite.color = get_nugget_tint(player.nugget_color);
+}
+
+get_nugget_texture :: proc(shape: Nugget_Shape) -> Texture_Asset {
+    switch shape {
+        case .CIRCLE: return get_asset(Texture_Asset, "Disc 256_9c2892.png");
+        case .STAR:   return get_asset(Texture_Asset, "Star Icon 64_ebe3d1.png");
+        case .HEART:  return get_asset(Texture_Asset, "Heart 256_340d79.png");
+    }
+    return get_asset(Texture_Asset, "Disc 256_9c2892.png");
+}
+
+get_nugget_tint :: proc(color: Nugget_Color) -> v4 {
+    switch color {
+        case .RED:    return v4{1, 0.3, 0.3, 1};
+        case .YELLOW: return v4{1, 0.9, 0.2, 1};
+        case .BLUE:   return v4{0.3, 0.5, 1, 1};
+    }
+    return v4{1, 1, 1, 1};
+}

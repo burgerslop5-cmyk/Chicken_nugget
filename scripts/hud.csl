@@ -1,0 +1,65 @@
+draw_hud :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+
+    bar := UIK.layout_row();
+    bar.width = UIK.flex(1);
+    bar.height = UIK.flex(1);
+    bar.padding = v4{8, 16, 8, 16};
+    bar.gap = 16;
+    bar.cross_align = .CENTER;
+    UIK.panel_begin(bar);
+
+    coin := get_asset(Texture_Asset, "$AO/ui/kit/Icons/coin/coin_icon.png");
+    UIK.currency(coin, Economy.get_balance(player, "Coins"), UIK.text_body());
+
+    UIK.spacer(UIK.pixels(20), UIK.pixels(1));
+
+    UIK.text(format_string("Gems: % / %", {player.gems_collected, GEMS_TO_COLLECT}), UIK.text_body());
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    UIK.text(format_string("Nugget: % %", {nugget_color_name(player.nugget_color), nugget_shape_name(player.nugget_shape)}), UIK.text_body());
+
+    UIK.panel_end();
+    UIK.end();
+}
+
+draw_mini_game_ui :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_dialog()));
+
+    shell := UIK.panel_styled(.MODAL_TRANSP_BLACK);
+    shell.width = UIK.flex(1);
+    shell.height = UIK.flex(1);
+    shell.padding = v4{12, 16, 12, 16};
+    shell.gap = 12;
+    UIK.panel_begin(shell);
+
+    row := UIK.layout_row(UIK.flex(1), UIK.fit(), 24);
+    row.cross_align = .CENTER;
+    UIK.panel_begin(row);
+
+    UIK.text(format_string("Time: %s", {format_float(player.mini_game_time_left, decimals=1)}), UIK.text_body());
+    UIK.text(format_string("Hits: %", {player.mini_game_score}), UIK.text_body());
+
+    UIK.panel_end();
+    UIK.panel_end();
+    UIK.end();
+}
+
+nugget_shape_name :: proc(shape: Nugget_Shape) -> string {
+    switch shape {
+        case .CIRCLE: return "Circle";
+        case .STAR:   return "Star";
+        case .HEART:  return "Heart";
+    }
+    return "?";
+}
+
+nugget_color_name :: proc(color: Nugget_Color) -> string {
+    switch color {
+        case .RED:    return "Red";
+        case .YELLOW: return "Yellow";
+        case .BLUE:   return "Blue";
+    }
+    return "?";
+}

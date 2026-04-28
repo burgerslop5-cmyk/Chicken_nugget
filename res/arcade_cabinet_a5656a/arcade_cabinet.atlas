@@ -1,0 +1,166 @@
+a5656a4abf931ea6.png
+	size: 1674, 291
+	filter: Linear, Linear
+crewmate/hands/hand_L_fist
+	bounds: 1051, 4, 74, 62
+	offsets: 1, 1, 76, 64
+crewmate/hands/hand_L_flat
+	bounds: 1321, 189, 100, 50
+	offsets: 1, 1, 102, 52
+	rotate: 90
+crewmate/hands/hand_L_floor_curled
+	bounds: 906, 2, 79, 63
+	offsets: 1, 1, 81, 65
+crewmate/hands/hand_L_hip
+	bounds: 1591, 142, 75, 71
+	offsets: 1, 1, 77, 73
+crewmate/hands/hand_L_hold
+	bounds: 1591, 71, 72, 69
+	offsets: 1, 1, 74, 71
+crewmate/hands/hand_L_inair
+	bounds: 1285, 2, 80, 75
+	offsets: 1, 1, 82, 77
+crewmate/hands/hand_L_reachout
+	bounds: 998, 68, 97, 62
+	offsets: 1, 1, 99, 64
+crewmate/hands/hand_L_throw
+	bounds: 199, 4, 87, 57
+	offsets: 1, 1, 89, 59
+crewmate/hands/hand_L_throwdown
+	bounds: 564, 65, 64, 79
+	offsets: 1, 1, 66, 81
+	rotate: 90
+crewmate/hands/hand_L_wave
+	bounds: 1373, 197, 86, 92
+	offsets: 1, 1, 88, 93
+crewmate/hands/hand_R_fist
+	bounds: 500, 2, 69, 61
+	offsets: 1, 1, 71, 63
+crewmate/hands/hand_R_flat
+	bounds: 625, 10, 95, 53
+	offsets: 1, 1, 97, 55
+crewmate/hands/hand_R_floor_curled
+	bounds: 1522, 24, 82, 67
+	offsets: 1, 1, 84, 69
+	rotate: 90
+crewmate/hands/hand_R_hip
+	bounds: 1591, 2, 68, 67
+	offsets: 1, 1, 70, 69
+crewmate/hands/hand_R_hold
+	bounds: 1367, 2, 75, 77
+	offsets: 1, 1, 77, 79
+	rotate: 90
+crewmate/hands/hand_R_inair
+	bounds: 1591, 215, 81, 74
+	offsets: 1, 1, 83, 76
+crewmate/hands/hand_R_reachout
+	bounds: 1461, 202, 87, 72
+	offsets: 1, 1, 89, 74
+	rotate: 90
+crewmate/hands/hand_R_throw
+	bounds: 1446, 23, 83, 74
+	offsets: 1, 1, 85, 76
+	rotate: 90
+crewmate/hands/hand_R_wave
+	bounds: 1444, 108, 83, 87
+	offsets: 1, 1, 85, 89
+crewmate/search/body
+	bounds: 1056, 133, 116, 156
+	offsets: 1, 1, 118, 158
+crewmate/search/hand_L_search
+	bounds: 934, 67, 63, 62
+	offsets: 1, 1, 65, 64
+	rotate: 90
+crewmate/search/hand_R_search
+	bounds: 987, 2, 63, 62
+	offsets: 2, 1, 66, 64
+	rotate: 90
+crewmate/search/leg_L_search
+	bounds: 288, 4, 57, 69
+	offsets: 1, 1, 59, 70
+	rotate: 90
+crewmate/search/leg_R_search
+	bounds: 359, 4, 57, 69
+	offsets: 1, 1, 59, 70
+	rotate: 90
+crewmate/search/pack
+	bounds: 1285, 79, 81, 103
+	offsets: 1, 1, 83, 105
+crewmate/stand/body_stand
+	bounds: 394, 131, 120, 158
+	offsets: 82, 72, 284, 301
+crewmate/stand/leg_L_stand_M
+	bounds: 430, 4, 57, 68
+	offsets: 39, 14, 135, 114
+	rotate: 90
+crewmate/stand/leg_R_stand_M
+	bounds: 2, 2, 59, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+crewmate/stand/pack
+	bounds: 1127, 13, 80, 118
+	offsets: 62, 34, 197, 191
+crewmate/visors/visor
+	bounds: 754, 67, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_angry
+	bounds: 474, 65, 88, 64
+crewmate/visors/visor_closed
+	bounds: 816, 2, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_cracked
+	bounds: 844, 67, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_drained
+	bounds: 1209, 29, 104, 74
+	offsets: 1, 1, 106, 76
+	rotate: 90
+crewmate/visors/visor_eyelid
+	bounds: 722, 2, 92, 63
+	offsets: 1, 1, 102, 65
+crewmate/visors/visor_sad
+	bounds: 1368, 93, 94, 74
+	offsets: 1, 1, 96, 76
+	rotate: 90
+crewmate/visors/visor_strain
+	bounds: 1217, 184, 102, 105
+	offsets: 1, 1, 104, 106
+crewmate/visors/visor_weary
+	bounds: 645, 67, 107, 63
+	offsets: 1, 1, 109, 65
+fat_crewmate/visor
+	bounds: 1174, 182, 107, 41
+	offsets: 1, 1, 109, 43
+	rotate: 90
+stations/Arcade Cabinet/arcade_cabinet
+	bounds: 2, 63, 226, 390
+	rotate: 90
+stations/Arcade Cabinet/arcade_cabinet_2
+	bounds: 571, 6, 57, 52
+	rotate: 90
+stations/Arcade Cabinet/screen_FIGHT
+	bounds: 606, 132, 157, 88
+	rotate: 90
+stations/Arcade Cabinet/screen_READY_
+	bounds: 516, 131, 158, 88
+	rotate: 90
+stations/Arcade Cabinet/screen_WIN
+	bounds: 696, 132, 157, 88
+	rotate: 90
+stations/Arcade Cabinet/screen_fight_01
+	bounds: 786, 132, 157, 88
+	rotate: 90
+stations/Arcade Cabinet/screen_fight_02
+	bounds: 876, 132, 157, 88
+	rotate: 90
+stations/Arcade Cabinet/screen_fight_03
+	bounds: 966, 132, 157, 88
+	rotate: 90
+stations/restaurant/fork
+	bounds: 1174, 135, 99, 45
+stations/restaurant/fork food
+	bounds: 87, 3, 110, 58
+	offsets: 1, 1, 112, 60
+stations/restaurant/hand_R_holdfork
+	bounds: 394, 63, 78, 66
+	offsets: 1, 1, 80, 68

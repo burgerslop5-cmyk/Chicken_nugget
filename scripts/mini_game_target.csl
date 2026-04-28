@@ -1,0 +1,39 @@
+Mini_Game_Target :: class : Interactable {
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Smash Target");
+        this.required_hold_time = 0;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if !player.mini_game_active {
+            start_mini_game(player, entity);
+        } else {
+            player.mini_game_score += 1;
+        }
+    }
+}
+
+start_mini_game :: proc(player: Player, target: Entity) {
+    player.mini_game_active = true;
+    player.mini_game_time_left = MINI_GAME_DURATION;
+    player.mini_game_score = 0;
+    player.mini_game_target = target;
+    Notifier.notify(player, "Mini Game started! Smash the target!");
+}
+
+end_mini_game :: proc(player: Player) {
+    if !player.mini_game_active return;
+    player.mini_game_active = false;
+    coins_earned := player.mini_game_score * MINI_GAME_COIN_PER_HIT;
+    if coins_earned > 0 {
+        Economy.deposit_currency(player, "Coins", coins_earned.(s64));
+    }
+    Notifier.notify(player, format_string("Game over! % hits, +% coins", {player.mini_game_score, coins_earned}));
+    player.mini_game_score = 0;
+    player.mini_game_time_left = 0;
+}
