@@ -1,0 +1,74 @@
+test_shop_customization :: proc() {
+    Test.teleport({0, 1});
+    Test.wait_seconds(1);
+    Test.assert_can_interact("shop in range", "Shop_Stand");
+    Test.interact_with("Shop_Stand");
+    Test.wait_seconds(1);
+
+    Test.click_button("shape_0");
+    Test.click_button("color_2");
+    Test.wait_seconds(0.5);
+    Test.assert_save_int("nugget circle saved", "nugget_shape", 0);
+    Test.assert_save_int("nugget blue saved", "nugget_color", 2);
+    Test.screenshot("shop_circle_blue");
+
+    Test.click_button("shape_1");
+    Test.click_button("color_0");
+    Test.wait_seconds(0.5);
+    Test.screenshot("shop_star_red");
+
+    Test.click_button("shape_2");
+    Test.click_button("color_1");
+    Test.wait_seconds(0.5);
+    Test.screenshot("shop_heart_yellow");
+}
+
+test_gem_quest :: proc() {
+    Test.pathfind_to({-10.5, 7.5}, 6.0, 1.0, 12.0);
+    Test.wait_seconds(0.3);
+    Test.interact_with("Hidden_Gem_1");
+    Test.wait_seconds(0.5);
+    Test.assert_save_int("gem 1 saved", "gems_mask", 1);
+
+    Test.pathfind_to({4.5, 5.8}, 6.0, 1.0, 12.0);
+    Test.wait_seconds(0.3);
+    Test.interact_with("Hidden_Gem_2");
+    Test.wait_seconds(0.5);
+    Test.assert_save_int("gem 2 saved", "gems_mask", 3);
+
+    Test.pathfind_to({-4, -4.2}, 6.0, 1.0, 12.0);
+    Test.wait_seconds(0.3);
+    Test.interact_with("Hidden_Gem_3");
+    Test.wait_seconds(0.5);
+    Test.assert_save_int("gem 3 saved", "gems_mask", 7);
+
+    Test.pathfind_to({10.5, -6.5}, 6.0, 1.0, 12.0);
+    Test.wait_seconds(0.3);
+    Test.interact_with("Hidden_Gem_4");
+    Test.wait_seconds(0.5);
+    Test.assert_save_int("gem 4 saved", "gems_mask", 15);
+
+    Test.pathfind_to({-10.5, -6.5}, 6.0, 1.0, 12.0);
+    Test.wait_seconds(0.3);
+    Test.interact_with("Hidden_Gem_5");
+    Test.wait_seconds(1.0);
+    Test.assert_save_int("all gems saved", "gems_mask", 31);
+    Test.assert_save_int("quest complete saved", "quest_complete", 1);
+}
+
+test_mini_game_starts :: proc() {
+    Test.teleport({0, 0});
+    Test.wait_seconds(0.5);
+    Test.screenshot("world_nugget_floating");
+
+    Test.pathfind_to({5.5, 0}, 6.0, 1.5, 12.0);
+    Test.wait_seconds(0.3);
+    Test.assert_can_interact("mini game in range", "Mini_Game_Station");
+    Test.interact_with("Mini_Game_Station");
+    Test.wait_seconds(1.0);
+    Test.screenshot("mini_game_active");
+    Test.click_button("mg_target");
+    Test.wait_seconds(0.6);
+    Test.click_button("mg_target");
+    Test.wait_seconds(0.6);
+}

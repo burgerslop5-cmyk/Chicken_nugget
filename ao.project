@@ -1,0 +1,10 @@
+{
+    csl: true
+    projects:
+    [
+        {
+            name: "My Cool Game"
+            id: "69f01fbaa3fff4c7633edd22"
+        }
+    ]
+}

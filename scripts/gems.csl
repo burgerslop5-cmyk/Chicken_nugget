@@ -1,0 +1,53 @@
+Gem_Pickup :: class : Interactable {
+    gem_index: s64 @ao_serialize;
+    bob_phase: float;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Collect Gem");
+        this.required_hold_time = 0;
+        if radius <= 0 { radius = 1.5; }
+        if prompt_offset.x == 0 && prompt_offset.y == 0 {
+            prompt_offset = {0, 0.7};
+        }
+        bob_phase = entity.world_position.x * 0.7 + entity.world_position.y * 0.3;
+    }
+
+    ao_update :: method(dt: float) {
+        spin := sin(get_time() * 1.5 + bob_phase) * 8;
+        sr := entity.get_component(Sprite_Renderer);
+        if sr != null {
+            sr.color.w = 0.85 + sin(get_time() * 4 + bob_phase) * 0.15;
+        }
+        entity.set_local_rotation(spin);
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if !#alive(player) return false;
+        if gem_index < 0 || gem_index >= GEM_COUNT return false;
+        if player.has_gem(gem_index) return false;
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if gem_index < 0 || gem_index >= GEM_COUNT return;
+        if player.has_gem(gem_index) return;
+
+        player.set_gem(gem_index);
+        Save.set_int(player, "gems_mask", player.gems_found_mask);
+
+        Economy.deposit_currency(player, "Coins", GEM_REWARD.(s64));
+
+        gems := player.gem_count();
+        if gems >= GEM_COUNT && !player.quest_complete {
+            player.quest_complete = true;
+            Save.set_int(player, "quest_complete", 1);
+            Economy.deposit_currency(player, "Coins", GEM_QUEST_BONUS.(s64));
+            Notifier.notify(player, "Quest Complete! +% bonus coins!", {GEM_QUEST_BONUS.(s64)});
+        } else {
+            Notifier.notify(player, "Gem found! % / % (+% coins)", {gems, GEM_COUNT.(s64), GEM_REWARD.(s64)});
+        }
+
+        entity.set_local_enabled(false);
+    }
+}

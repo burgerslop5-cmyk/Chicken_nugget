@@ -1,0 +1,27 @@
+14
+8589934593
+2227510555
+{
+  "name": "Grass_R0_C2",
+  "local_enabled": true,
+  "local_position": {
+    "Y": 10.5000000000000000
+  },
+  "local_rotation": 0,
+  "local_scale": {
+    "X": 2.7000000476837158,
+    "Y": 2.7000000476837158
+  },
+  "previous_sibling": 2230158920,
+  "next_sibling": 2216526483
+},
+{
+  "cid": 1,
+  "aoid": 2229396489,
+  "component_type": "Internal_Component",
+  "internal_component_type": "Sprite_Renderer",
+  "data": {
+    "texture": "Forest Grass Ground Tile_df5cc7.png",
+    "layer": -10
+  }
+}

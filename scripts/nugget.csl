@@ -1,0 +1,38 @@
+draw_world_nuggets :: proc() {
+    UI.push_world_draw_context();
+    defer UI.pop_draw_context();
+
+    for p: component_iterator(Player) {
+        if !#alive(p) continue;
+        if p.entity == null continue;
+
+        pos := p.entity.world_position;
+        color := nugget_color_v4(p.nugget_color);
+        tex := nugget_shape_texture(p.nugget_shape);
+
+        bg_size := 0.7;
+        shape_size := 0.55;
+        cy_base := pos.y + 1.6;
+        cx := pos.x;
+
+        UI.push_z(pos.y + 100);
+        defer UI.pop_z();
+
+        bob := sin(get_time() * 3 + pos.x) * 0.06;
+        cy := cy_base + bob;
+
+        bg_rect := Rect{
+            v2{cx - bg_size * 0.5, cy - bg_size * 0.5},
+            v2{cx + bg_size * 0.5, cy + bg_size * 0.5},
+        };
+        UI.quad(bg_rect, core_globals.white_sprite, color);
+
+        if tex != null {
+            shape_rect := Rect{
+                v2{cx - shape_size * 0.5, cy - shape_size * 0.5},
+                v2{cx + shape_size * 0.5, cy + shape_size * 0.5},
+            };
+            UI.quad(shape_rect, tex, {1, 1, 1, 1});
+        }
+    }
+}

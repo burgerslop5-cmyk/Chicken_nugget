@@ -1,0 +1,767 @@
+{
+"skeleton": { "hash": "7rppEA9F0sI", "spine": "4.0.36" },
+"bones": [
+	{ "name": "root" },
+	{ "name": "crew2", "parent": "root", "x": 4.54, "y": -14.03 },
+	{ "name": "SNS_ground2", "parent": "crew2", "x": -2.01, "y": -71.05 },
+	{ "name": "SNS_core2", "parent": "SNS_ground2", "rotation": 91.07, "x": 26.61, "y": 82.19 },
+	{ "name": "hip_root2", "parent": "SNS_core2", "rotation": -1.07, "x": -37.27, "y": 27.57 },
+	{ "name": "head2", "parent": "hip_root2", "x": 51.94, "y": -0.59 },
+	{ "name": "visor2", "parent": "head2", "rotation": -90.52, "x": 28.1, "y": -24.77 },
+	{ "name": "pack2", "parent": "hip_root2", "rotation": -90, "x": 38.52, "y": 49.95 },
+	{ "name": "leg_R_upper_IK2", "parent": "hip_root2", "length": 29.69, "rotation": -177.53, "x": 19.23, "y": -21.85 },
+	{ "name": "leg_R_lower_IK2", "parent": "leg_R_upper_IK2", "length": 19, "rotation": -4.63, "x": 29.69 },
+	{ "name": "foot_R2", "parent": "leg_R_lower_IK2", "length": 11.31, "rotation": 67.85, "x": 18.99, "y": -0.08 },
+	{ "name": "leg_L_upper_IK2", "parent": "hip_root2", "length": 29.02, "rotation": 179.38, "x": 13.48, "y": 27.7 },
+	{ "name": "leg_L_lower_IK2", "parent": "leg_L_upper_IK2", "length": 23.48, "rotation": -1.63, "x": 25.87, "y": -0.06 },
+	{ "name": "foot_L2", "parent": "leg_L_lower_IK2", "length": 16.78, "rotation": 60.66, "x": 23.48 },
+	{ "name": "leg_R_bend2", "parent": "SNS_core2", "x": -67.05, "y": 4.71, "transform": "noRotationOrReflection" },
+	{ "name": "leg_L_bend2", "parent": "SNS_core2", "x": -72.63, "y": 57.29, "transform": "noRotationOrReflection" },
+	{ "name": "hand_root2", "parent": "crew2", "x": -1.43, "y": -18.41 },
+	{ "name": "hand_L2", "parent": "hand_root2", "x": -101.21, "y": 0.77 },
+	{ "name": "hand_R2", "parent": "hand_root2", "x": 89.13, "y": 16.14 },
+	{ "name": "stations/restaurant/fork", "parent": "hand_R2", "x": -3.26, "y": 38.82 },
+	{ "name": "stations/Arcade Cabinet/screen_fight_01", "parent": "root", "x": -1.91, "y": 22.91 }
+],
+"slots": [
+	{ "name": "stations/Arcade Cabinet/arcade_cabinet", "bone": "root" },
+	{ "name": "stations/Arcade Cabinet/screen_fight_01", "bone": "stations/Arcade Cabinet/screen_fight_01" },
+	{ "name": "hand_R2", "bone": "hand_R2" },
+	{ "name": "leg_stand_R2", "bone": "leg_R_upper_IK2" },
+	{ "name": "pack2", "bone": "pack2" },
+	{ "name": "body_base2", "bone": "hip_root2" },
+	{ "name": "visor2", "bone": "visor2" },
+	{ "name": "leg_stand_L2", "bone": "leg_L_upper_IK2" },
+	{ "name": "hand_L2", "bone": "hand_L2" },
+	{ "name": "stations/restaurant/fork", "bone": "stations/restaurant/fork" },
+	{ "name": "crewmate/search/pack", "bone": "hip_root2" },
+	{ "name": "stations/Arcade Cabinet/arcade_cabinet_2", "bone": "hand_L2" }
+],
+"ik": [
+	{
+		"name": "leg_L_bend2",
+		"bones": [ "leg_L_upper_IK2", "leg_L_lower_IK2" ],
+		"target": "leg_L_bend2",
+		"mix": 0,
+		"bendPositive": false
+	},
+	{
+		"name": "leg_R_bend2",
+		"order": 1,
+		"bones": [ "leg_R_upper_IK2", "leg_R_lower_IK2" ],
+		"target": "leg_R_bend2",
+		"mix": 0,
+		"bendPositive": false
+	}
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"body_base2": {
+				"crewmate/search/body": { "x": 67.48, "y": -2.47, "rotation": -90, "width": 118, "height": 158 },
+				"stand": {
+					"type": "mesh",
+					"path": "crewmate/stand/body_stand",
+					"uvs": [ 0.44375, 0.23902, 0.50427, 0.24086, 0.59616, 0.24452, 0.65257, 0.30026, 0.66987, 0.33634, 0.69544, 0.40383, 0.70762, 0.49077, 0.70951, 0.55372, 0.70318, 0.60758, 0.69251, 0.65049, 0.65391, 0.65333, 0.61069, 0.70099, 0.58297, 0.73067, 0.5626, 0.74428, 0.52662, 0.75571, 0.47996, 0.75914, 0.40506, 0.7531, 0.37524, 0.7449, 0.33091, 0.72147, 0.30374, 0.68962, 0.29696, 0.64546, 0.29179, 0.60718, 0.2893, 0.51736, 0.29262, 0.42877, 0.30273, 0.32825, 0.34086, 0.25543, 0.50413, 0.51676, 0.50187, 0.69554, 0.39712, 0.67805, 0.63617, 0.60144, 0.41964, 0.46242, 0.64303, 0.51076, 0.56516, 0.61474, 0.41108, 0.5922, 0.50309, 0.40718, 0.58817, 0.4641, 0.37209, 0.52142, 0.58707, 0.54156, 0.59203, 0.6886, 0.35117, 0.41617, 0.33078, 0.49592, 0.33709, 0.60096, 0.4806, 0.6197, 0.44703, 0.53707 ],
+					"triangles": [ 39, 0, 34, 0, 24, 25, 35, 34, 4, 34, 3, 4, 34, 2, 3, 34, 1, 2, 34, 0, 1, 30, 34, 26, 26, 34, 35, 40, 39, 30, 40, 23, 39, 31, 35, 5, 5, 35, 4, 30, 39, 34, 23, 24, 39, 39, 24, 0, 10, 32, 29, 9, 10, 8, 8, 10, 29, 20, 21, 41, 33, 43, 42, 42, 26, 32, 32, 37, 29, 8, 29, 7, 21, 22, 41, 29, 31, 7, 41, 22, 36, 41, 36, 33, 33, 36, 43, 42, 43, 26, 32, 26, 37, 29, 37, 31, 36, 22, 40, 31, 6, 7, 37, 35, 31, 37, 26, 35, 36, 30, 43, 43, 30, 26, 36, 40, 30, 22, 23, 40, 6, 31, 5, 14, 15, 27, 14, 27, 13, 13, 27, 12, 12, 38, 11, 12, 27, 38, 11, 38, 10, 27, 32, 38, 27, 42, 32, 10, 38, 32, 20, 41, 28, 28, 33, 42, 28, 41, 33, 15, 16, 27, 17, 28, 16, 16, 28, 27, 17, 18, 28, 18, 19, 28, 28, 42, 27, 19, 20, 28 ],
+					"vertices": [ 1, 5, 89.42, 15.7, 1, 1, 5, 88.7, -1.68, 1, 1, 5, 87.35, -27.83, 1, 1, 5, 70.32, -43.24, 1, 2, 4, 111.28, -48.71, 0.00215, 5, 59.34, -48.12, 0.99785, 2, 4, 90.43, -55.78, 0.0269, 5, 38.49, -55.18, 0.9731, 2, 4, 63.79, -58.98, 0.0885, 5, 11.85, -58.39, 0.9115, 2, 4, 44.96, -60.76, 0.18343, 5, -6.98, -60.17, 0.81657, 2, 4, 29.63, -59.68, 0.27576, 5, -22.31, -59.09, 0.72424, 2, 4, 17.34, -57, 0.36022, 5, -34.6, -56.41, 0.63978, 2, 4, 16.24, -45.06, 0.51278, 5, -35.7, -44.47, 0.48722, 2, 4, 1.73, -32.98, 0.69573, 5, -50.21, -32.39, 0.30427, 2, 4, -7.38, -24.98, 0.86788, 5, -59.32, -24.39, 0.13212, 2, 4, -11.65, -19.02, 0.95048, 5, -63.59, -18.42, 0.04952, 2, 4, -14.95, -8.46, 0.98379, 5, -66.89, -7.87, 0.01621, 2, 4, -15.87, 4.68, 0.97775, 5, -67.81, 5.27, 0.02225, 2, 4, -14.46, 26.09, 0.9416, 5, -66.4, 26.68, 0.0584, 2, 4, -12.23, 34.75, 0.87408, 5, -64.17, 35.34, 0.12592, 2, 4, -5.6, 47.58, 0.80044, 5, -57.54, 48.18, 0.19956, 2, 4, 3.89, 56.24, 0.70291, 5, -48.04, 56.83, 0.29709, 2, 4, 17.37, 58.07, 0.58879, 5, -34.57, 58.66, 0.41121, 2, 4, 29.35, 59.52, 0.40542, 5, -22.58, 60.11, 0.59458, 2, 4, 56.99, 60.26, 0.21686, 5, 5.05, 60.85, 0.78314, 2, 4, 84.09, 59.15, 0.06524, 5, 32.15, 59.74, 0.93476, 2, 4, 114.65, 55.93, 0.01006, 5, 62.71, 56.52, 0.98994, 2, 4, 136.67, 44.72, 7.0E-5, 5, 84.73, 45.31, 0.99993, 1, 5, 5.13, -0.9, 1, 2, 4, 3.32, -1.17, 0.96374, 5, -48.62, -0.58, 0.03626, 2, 4, 8.07, 29.01, 0.78074, 5, -43.87, 29.6, 0.21926, 2, 4, 31.27, -38.33, 0.32915, 5, -20.67, -37.74, 0.67085, 2, 4, 73.75, 22.64, 0.01745, 5, 21.81, 23.23, 0.98255, 2, 4, 58.57, -40.06, 0.0828, 5, 6.63, -39.47, 0.9172, 2, 4, 27.48, -18.7, 0.4375, 5, -24.46, -18.11, 0.5625, 2, 4, 34.15, 25.22, 0.37342, 5, -17.79, 25.81, 0.62658, 1, 5, 38.32, -0.9, 1, 2, 4, 72.8, -24.89, 0.01034, 5, 20.86, -24.3, 0.98966, 2, 4, 55.77, 36.47, 0.14145, 5, 3.84, 37.06, 0.85855, 2, 4, 49.39, -24.82, 0.11525, 5, -2.55, -24.22, 0.88475, 2, 4, 5.52, -27.57, 0.75301, 5, -46.42, -26.98, 0.24699, 2, 4, 87.94, 42.19, 0.01462, 5, 36, 42.78, 0.98538, 2, 4, 63.59, 48.31, 0.10922, 5, 11.66, 48.9, 0.89078, 2, 4, 31.33, 46.7, 0.43699, 5, -20.6, 47.29, 0.56301, 2, 4, 25.76, 5.02, 0.51053, 5, -26.18, 5.61, 0.48947, 2, 4, 50.97, 14.9, 0.08898, 5, -0.97, 15.49, 0.91102 ],
+					"hull": 26
+				}
+			},
+			"crewmate/search/pack": {
+				"crewmate/search/pack": { "x": 50.48, "y": -2.91, "rotation": -90, "width": 83, "height": 105 }
+			},
+			"hand_L2": {
+				"crewmate/hands/hand_L_fist": { "x": 1.67, "y": -12.01, "width": 76, "height": 64 },
+				"crewmate/hands/hand_L_flat": { "x": 22.14, "y": -1.29, "width": 102, "height": 52 },
+				"crewmate/hands/hand_L_floor_curled": { "x": -16.78, "y": 0.15, "width": 81, "height": 65 },
+				"crewmate/hands/hand_L_hip": { "x": -5.69, "y": -11.17, "width": 77, "height": 73 },
+				"crewmate/hands/hand_L_hold": { "x": 14.81, "y": 1.15, "width": 74, "height": 71 },
+				"crewmate/hands/hand_L_inair": { "x": -4.05, "y": 17.44, "rotation": -38.37, "width": 82, "height": 77 },
+				"crewmate/hands/hand_L_reachout": { "x": 19.97, "y": 10.87, "width": 99, "height": 64 },
+				"crewmate/hands/hand_L_throw": { "x": 23.01, "y": 4.29, "width": 89, "height": 59 },
+				"crewmate/hands/hand_L_throwdown": { "x": 8.6, "y": -18.21, "width": 66, "height": 81 },
+				"crewmate/hands/hand_L_wave": { "x": -6.07, "y": 19.97, "width": 88, "height": 93 },
+				"crewmate/search/hand_L_search": { "x": 0.25, "y": 5.8, "width": 65, "height": 64 }
+			},
+			"hand_R2": {
+				"crewmate/hands/hand_R_fist": { "x": 0.03, "y": -12.83, "width": 71, "height": 63 },
+				"crewmate/hands/hand_R_flat": { "x": 15.81, "y": -3.45, "width": 97, "height": 55 },
+				"crewmate/hands/hand_R_floor_curled": { "x": 21.88, "y": 1.78, "width": 84, "height": 69 },
+				"crewmate/hands/hand_R_hip": { "x": 7.33, "y": -16.73, "width": 70, "height": 69 },
+				"crewmate/hands/hand_R_hold": { "x": 14.07, "y": 2.44, "rotation": -0.52, "width": 77, "height": 79 },
+				"crewmate/hands/hand_R_inair": { "x": 0.66, "y": 13.56, "rotation": 48.03, "width": 83, "height": 76 },
+				"crewmate/hands/hand_R_reachout": { "x": 19.12, "y": 11.54, "rotation": -1.89, "width": 89, "height": 74 },
+				"crewmate/hands/hand_R_throw": { "x": 14.57, "y": -7.68, "rotation": -13.53, "width": 85, "height": 76 },
+				"crewmate/hands/hand_R_wave": { "x": -1.61, "y": 17.1, "rotation": 16.38, "width": 85, "height": 89 },
+				"crewmate/search/hand_R_search": { "x": -2.47, "y": 2.47, "width": 66, "height": 64 },
+				"stations/restaurant/hand_R_holdfork": { "x": -0.26, "y": 8.74, "rotation": -124.54, "width": 80, "height": 68 }
+			},
+			"leg_stand_L2": {
+				"crewmate/search/leg_L_search": { "x": 23.33, "y": -1.84, "rotation": 90.62, "width": 59, "height": 70 },
+				"crewmate/stand/leg_L_stand_M": {
+					"type": "mesh",
+					"uvs": [ 0.42738, 0.30122, 0.50656, 0.32441, 0.59952, 0.36064, 0.70195, 0.40458, 0.70451, 0.48029, 0.70174, 0.53423, 0.70385, 0.5892, 0.70379, 0.73422, 0.69818, 0.75639, 0.68851, 0.79456, 0.65046, 0.83214, 0.56745, 0.86848, 0.41489, 0.86886, 0.33441, 0.82105, 0.32346, 0.76952, 0.31815, 0.74453, 0.2991, 0.60619, 0.29522, 0.52857, 0.2965, 0.44838, 0.29791, 0.31483, 0.3243, 0.2936, 0.36914, 0.28664, 0.50728, 0.51747, 0.50505, 0.72108, 0.5083, 0.76305, 0.49852, 0.41529, 0.3755, 0.40992, 0.40605, 0.64915, 0.60179, 0.64515 ],
+					"triangles": [ 20, 21, 26, 26, 21, 0, 12, 24, 11, 24, 12, 14, 11, 24, 10, 9, 10, 8, 12, 13, 14, 8, 10, 24, 24, 27, 23, 24, 14, 27, 24, 28, 8, 24, 23, 28, 8, 28, 7, 7, 28, 6, 14, 15, 27, 15, 16, 27, 28, 23, 22, 23, 27, 22, 27, 16, 22, 28, 22, 6, 16, 17, 22, 22, 5, 6, 5, 22, 4, 17, 18, 22, 4, 2, 3, 4, 22, 2, 18, 26, 22, 26, 25, 22, 22, 25, 2, 18, 19, 26, 26, 0, 25, 25, 1, 2, 25, 0, 1, 19, 20, 26 ],
+					"vertices": [ 2, 11, 4.16, -10.72, 0.49143, 4, 9.43, 38.46, 0.50857, 2, 11, 6.68, -0.05, 0.83429, 4, 6.8, 27.83, 0.16571, 3, 11, 10.84, 12.5, 0.8169, 12, -15.37, 12.13, 2.4E-4, 4, 2.5, 15.32, 0.18286, 4, 11, 16, 26.4, 0.73864, 12, -10.61, 26.17, 0.03272, 13, 6.11, 42.54, 8.0E-5, 4, -2.81, 1.48, 0.22857, 3, 11, 23.78, 26.89, 0.67192, 12, -2.86, 26.88, 0.28847, 13, 10.53, 36.13, 0.03962, 3, 11, 29.51, 26.54, 0.39065, 12, 2.88, 26.69, 0.48115, 13, 13.18, 31.03, 0.1282, 3, 11, 35.41, 26.71, 0.15465, 12, 8.77, 27.03, 0.53878, 13, 16.36, 26.07, 0.30657, 3, 11, 52.13, 26.01, 0.00354, 12, 25.51, 26.81, 0.16935, 13, 24.37, 11.36, 0.82712, 3, 11, 54.67, 25.07, 0.00102, 12, 28.08, 25.95, 0.11438, 13, 24.87, 8.7, 0.8846, 2, 12, 32.46, 24.45, 0.0452, 13, 25.72, 4.15, 0.9548, 2, 12, 36.57, 19.11, 0.00174, 13, 23.08, -2.05, 0.99826, 1, 13, 14.95, -10.81, 1, 2, 12, 39.46, -12.73, 0.13618, 13, -3.26, -20.17, 0.86382, 3, 11, 59.1, -24.28, 5.0E-5, 12, 33.91, -23.26, 0.37672, 13, -15.16, -20.49, 0.62323, 3, 11, 53.33, -25.41, 0.00343, 12, 28.17, -24.56, 0.49776, 13, -19.11, -16.13, 0.4988, 3, 11, 50.58, -25.99, 0.00916, 12, 25.44, -25.21, 0.57001, 13, -21.02, -14.06, 0.42083, 3, 11, 36.12, -28.1, 0.2264, 12, 11.04, -27.73, 0.72559, 13, -30.27, -2.75, 0.04801, 3, 11, 28.25, -28.49, 0.45995, 12, 3.19, -28.35, 0.53414, 13, -34.65, 3.79, 0.00591, 2, 11, 20.19, -28.27, 0.70401, 12, -4.87, -28.35, 0.29599, 3, 11, 5.19, -28.08, 0.65879, 12, -19.87, -28.59, 0.0155, 4, 8.59, 55.84, 0.32571, 3, 11, 2.27, -24.57, 0.43807, 12, -22.9, -25.17, 0.00193, 4, 11.48, 52.29, 0.56, 3, 11, 0.93, -18.62, 0.36538, 12, -24.4, -19.26, 3.3E-4, 4, 12.75, 46.33, 0.63429, 3, 11, 26.15, 0.1, 0.10772, 12, 0.28, 0.17, 0.8922, 13, -11.22, 20.31, 8.0E-5, 2, 12, 23.07, 0.05, 0.14539, 13, -0.16, 0.37, 0.85461, 1, 13, 2.4, -3.69, 1, 3, 11, 15.63, -1.06, 0.7857, 12, -10.2, -1.29, 2.0E-5, 4, -2.14, 28.93, 0.21429, 3, 11, 15.45, -17.59, 0.60276, 12, -9.91, -17.82, 0.0801, 4, -1.79, 45.46, 0.31714, 3, 11, 40.55, -13.82, 0.03867, 12, 15.07, -13.33, 0.85791, 13, -15.74, 0.8, 0.10342, 3, 11, 40.87, 12.7, 0.02027, 12, 14.63, 13.19, 0.62646, 13, 7.16, 14.18, 0.35327 ],
+					"hull": 22
+				}
+			},
+			"leg_stand_R2": {
+				"crewmate/search/leg_R_search": { "x": 32.17, "y": 5.6, "rotation": 87.53, "width": 59, "height": 70 },
+				"crewmate/stand/leg_R_stand_M": {
+					"type": "mesh",
+					"uvs": [ 0.60182, 0.25976, 0.67718, 0.30302, 0.68184, 0.36918, 0.67549, 0.48112, 0.66281, 0.55038, 0.64784, 0.63217, 0.6327, 0.71484, 0.606, 0.76759, 0.54819, 0.79521, 0.4333, 0.7997, 0.36705, 0.76935, 0.34486, 0.72125, 0.33159, 0.6317, 0.31834, 0.54234, 0.31834, 0.4888, 0.31832, 0.38562, 0.33314, 0.33703, 0.47392, 0.23275, 0.50401, 0.57362, 0.50188, 0.3796 ],
+					"triangles": [ 8, 9, 11, 6, 7, 8, 11, 9, 10, 6, 8, 11, 11, 18, 6, 6, 18, 5, 11, 12, 18, 12, 13, 18, 5, 18, 4, 18, 14, 19, 4, 18, 3, 3, 18, 19, 18, 13, 14, 14, 15, 19, 3, 19, 2, 15, 16, 19, 2, 0, 1, 2, 19, 0, 16, 17, 19, 19, 17, 0 ],
+					"vertices": [ 2, 8, -18.63, 22.66, 0.70286, 4, 38.82, -43.68, 0.29714, 2, 8, -11.51, 36.63, 0.38571, 4, 32.31, -57.95, 0.61429, 4, 8, 3.25, 35.25, 0.73629, 9, -29.2, 33, 0.00479, 10, 12.46, 57.11, 0.00178, 4, 17.5, -57.21, 0.25714, 3, 8, 19.38, 32.36, 0.87259, 9, -12.89, 31.42, 0.08386, 10, 17.15, 41.41, 0.04355, 3, 8, 29.06, 30.07, 0.64561, 9, -3.06, 29.92, 0.21256, 10, 19.46, 31.74, 0.14183, 3, 8, 39.94, 27.02, 0.2761, 9, 8.03, 27.76, 0.31351, 10, 21.65, 20.65, 0.41039, 3, 8, 50.11, 23.83, 0.05115, 9, 18.43, 25.4, 0.1509, 10, 23.38, 10.13, 0.79795, 3, 8, 57.54, 20.06, 0.00777, 9, 26.13, 22.24, 0.04022, 10, 23.36, 1.8, 0.952, 1, 10, 17.65, -6.14, 1, 1, 10, 2.55, -16.04, 1, 3, 8, 60.33, -17.36, 7.9E-4, 9, 31.94, -14.83, 0.07621, 10, -8.79, -17.55, 0.923, 3, 8, 53.22, -21.38, 0.02003, 9, 25.18, -19.41, 0.23972, 10, -15.58, -13.02, 0.74026, 3, 8, 39.17, -23.53, 0.22045, 9, 11.35, -22.69, 0.52536, 10, -23.82, -1.45, 0.25419, 3, 8, 25.66, -24.87, 0.64163, 9, -2.01, -25.12, 0.32472, 10, -31.11, 10.02, 0.03364, 3, 8, 17.87, -24.47, 0.83837, 9, -9.81, -25.34, 0.15708, 10, -34.26, 17.15, 0.00455, 3, 8, 3.21, -23.04, 0.74709, 9, -24.53, -25.11, 0.01006, 4, 15.02, 1.03, 0.24286, 2, 8, -8.93, -19.74, 0.61714, 4, 27.3, -1.74, 0.38286, 2, 8, -21.9, 3.39, 0.46857, 4, 41.25, -24.29, 0.53143, 3, 8, 31.3, 4.1, 0.30828, 9, 1.27, 4.21, 0.6696, 10, -2.71, 18.03, 0.02212, 2, 8, 3.54, 5.59, 0.81714, 4, 15.93, -27.59, 0.18286 ],
+					"hull": 18
+				}
+			},
+			"pack2": {
+				"pack": {
+					"type": "mesh",
+					"path": "crewmate/stand/pack",
+					"uvs": [ 0.32035, 0.20462, 0.31531, 0.81555, 0.71725, 0.81867, 0.71927, 0.20462 ],
+					"triangles": [ 2, 0, 3, 1, 0, 2 ],
+					"vertices": [ -41.84, 57.26, -42.83, -59.43, 36.35, -60.02, 36.75, 57.26 ],
+					"hull": 4
+				}
+			},
+			"stations/Arcade Cabinet/arcade_cabinet": {
+				"stations/Arcade Cabinet/arcade_cabinet": { "width": 226, "height": 390 }
+			},
+			"stations/Arcade Cabinet/arcade_cabinet_2": {
+				"stations/Arcade Cabinet/arcade_cabinet_2": { "x": 16.14, "y": -1.1, "width": 57, "height": 52 }
+			},
+			"stations/Arcade Cabinet/screen_fight_01": {
+				"stations/Arcade Cabinet/screen_FIGHT": { "width": 157, "height": 88 },
+				"stations/Arcade Cabinet/screen_fight_01": { "width": 157, "height": 88 },
+				"stations/Arcade Cabinet/screen_fight_02": { "width": 157, "height": 88 },
+				"stations/Arcade Cabinet/screen_fight_03": { "width": 157, "height": 88 },
+				"stations/Arcade Cabinet/screen_READY_": { "width": 158, "height": 88 },
+				"stations/Arcade Cabinet/screen_WIN": { "width": 157, "height": 88 }
+			},
+			"stations/restaurant/fork": {
+				"stations/restaurant/fork": { "x": 17.05, "y": 34.48, "rotation": -118.1, "width": 99, "height": 45 },
+				"stations/restaurant/fork food": { "x": 14.18, "y": 43.48, "rotation": -120.01, "width": 112, "height": 60 }
+			},
+			"visor2": {
+				"crewmate/visors/visor": { "x": -3.98, "y": 0.65, "width": 90, "height": 65 },
+				"crewmate/visors/visor_angry": { "x": -3.98, "y": 0.65, "width": 88, "height": 64 },
+				"crewmate/visors/visor_closed": { "x": -4.15, "y": 0.66, "width": 90, "height": 65 },
+				"crewmate/visors/visor_cracked": { "x": -3.76, "y": 0.52, "rotation": -0.32, "width": 90, "height": 65 },
+				"crewmate/visors/visor_drained": { "x": -2.37, "y": 0.51, "rotation": -0.32, "width": 106, "height": 76 },
+				"crewmate/visors/visor_eyelid": { "x": -2.63, "y": 0.16, "width": 102, "height": 65 },
+				"crewmate/visors/visor_sad": { "x": -6.94, "y": 6.26, "rotation": -0.32, "width": 96, "height": 76 },
+				"crewmate/visors/visor_strain": { "x": -9.64, "y": 12.16, "rotation": -0.32, "width": 104, "height": 106 },
+				"crewmate/visors/visor_weary": { "x": -8.01, "y": 1.06, "rotation": -0.32, "width": 109, "height": 65 },
+				"fat_crewmate/visor": { "x": -7.8, "y": 75.5, "rotation": 0.52, "width": 109, "height": 43 }
+			}
+		}
+	}
+],
+"animations": {
+	"arcade fight": {
+		"slots": {
+			"body_base2": {
+				"attachment": [
+					{ "name": "crewmate/search/body" }
+				]
+			},
+			"crewmate/search/pack": {
+				"attachment": [
+					{ "name": "crewmate/search/pack" }
+				]
+			},
+			"hand_L2": {
+				"attachment": [
+					{ "name": "crewmate/search/hand_L_search" }
+				]
+			},
+			"hand_R2": {
+				"attachment": [
+					{ "name": "crewmate/search/hand_R_search" }
+				]
+			},
+			"leg_stand_L2": {
+				"attachment": [
+					{ "name": "crewmate/search/leg_L_search" }
+				]
+			},
+			"leg_stand_R2": {
+				"attachment": [
+					{ "name": "crewmate/search/leg_R_search" }
+				]
+			},
+			"stations/Arcade Cabinet/arcade_cabinet": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/arcade_cabinet" }
+				]
+			},
+			"stations/Arcade Cabinet/arcade_cabinet_2": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/arcade_cabinet_2" }
+				]
+			},
+			"stations/Arcade Cabinet/screen_fight_01": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/screen_fight_01" },
+					{ "time": 0.4583, "name": "stations/Arcade Cabinet/screen_fight_02" },
+					{ "time": 0.875, "name": "stations/Arcade Cabinet/screen_fight_03" }
+				]
+			},
+			"visor2": {
+				"attachment": [
+					{ "name": "crewmate/visors/visor" }
+				]
+			}
+		},
+		"bones": {
+			"hip_root2": {
+				"translate": [
+					{ "x": 0.01, "y": 0.61 },
+					{ "time": 0.0833, "x": 0.05, "y": 2.6, "curve": "stepped" },
+					{ "time": 0.25, "x": 0.05, "y": 2.6 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.8333 },
+					{ "time": 0.9167, "x": 0.01, "y": 0.61 }
+				]
+			},
+			"leg_R_upper_IK2": {
+				"translate": [
+					{ "x": 0.28, "y": -6.38 }
+				]
+			},
+			"hand_R2": {
+				"translate": [
+					{ "x": -16.77, "y": 116.69 },
+					{ "time": 0.0417, "x": -19.34, "y": 85.58, "curve": "stepped" },
+					{ "time": 0.0833, "x": -19.34, "y": 85.58 },
+					{ "time": 0.125, "x": -16.77, "y": 116.69 },
+					{ "time": 0.1667, "x": -19.34, "y": 85.58, "curve": "stepped" },
+					{ "time": 0.25, "x": -19.34, "y": 85.58 },
+					{ "time": 0.2917, "x": -16.77, "y": 116.69 },
+					{ "time": 0.3333, "x": -19.34, "y": 85.58, "curve": "stepped" },
+					{ "time": 0.375, "x": -19.34, "y": 85.58 },
+					{ "time": 0.4583, "x": -16.77, "y": 116.69, "curve": "stepped" },
+					{ "time": 0.5, "x": -16.77, "y": 116.69 },
+					{ "time": 0.5417, "x": -19.34, "y": 85.58 },
+					{ "time": 0.5833, "x": -16.77, "y": 116.69, "curve": "stepped" },
+					{ "time": 0.625, "x": -16.77, "y": 116.69 },
+					{ "time": 0.6667, "x": -19.34, "y": 85.58, "curve": "stepped" },
+					{ "time": 0.7083, "x": -19.34, "y": 85.58 },
+					{ "time": 0.75, "x": -16.77, "y": 116.69 },
+					{ "time": 0.7917, "x": -19.34, "y": 85.58, "curve": "stepped" },
+					{ "time": 0.875, "x": -19.34, "y": 85.58 },
+					{ "time": 0.9167, "x": -16.77, "y": 116.69 },
+					{ "time": 0.9583, "x": -19.34, "y": 85.58, "curve": "stepped" },
+					{ "time": 1, "x": -19.34, "y": 85.58 },
+					{ "time": 1.0833, "x": -16.77, "y": 116.69, "curve": "stepped" },
+					{ "time": 1.125, "x": -16.77, "y": 116.69 },
+					{ "time": 1.1667, "x": -19.34, "y": 85.58 },
+					{ "time": 1.2083, "x": -16.77, "y": 116.69 }
+				]
+			},
+			"hand_L2": {
+				"translate": [
+					{
+						"x": 27.94,
+						"y": 134.27,
+						"curve": [ 0.188, 27.27, 0.096, 44.84, 0.097, 134.27, 0.194, 133.95 ]
+					},
+					{
+						"time": 0.2917,
+						"x": 43.2,
+						"y": 134.27,
+						"curve": [ 0.465, 41.76, 0.4, 43.75, 0.49, 134.94, 0.338, 127.11 ]
+					},
+					{
+						"time": 0.5417,
+						"x": 29.98,
+						"y": 128.17,
+						"curve": [ 0.652, 19.27, 0.652, 27.37, 0.724, 129.11, 0.689, 134.27 ]
+					},
+					{ "time": 0.8333, "x": 23.87, "y": 134.27, "curve": "stepped" },
+					{
+						"time": 1.0833,
+						"x": 23.87,
+						"y": 134.27,
+						"curve": [ 1.278, 20.12, 1.055, 25.93, 1.194, 134.27, 1.097, 134.27 ]
+					},
+					{ "time": 1.2083, "x": 27.94, "y": 134.27 }
+				]
+			},
+			"crew2": {
+				"translate": [
+					{ "y": -127.3 }
+				]
+			},
+			"visor2": {
+				"translate": [
+					{ "x": 45.26, "y": 15.48, "curve": "stepped" },
+					{ "time": 0.3333, "x": 45.26, "y": 15.48 },
+					{ "time": 0.375, "x": 46.7, "y": 24.14, "curve": "stepped" },
+					{ "time": 0.9167, "x": 46.7, "y": 24.14 },
+					{ "time": 1, "x": 46.25, "y": 19.7 }
+				]
+			}
+		},
+		"ik": {
+			"leg_L_bend2": [
+				{ "bendPositive": false }
+			],
+			"leg_R_bend2": [
+				{ "bendPositive": false }
+			]
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "leg_stand_R2", "offset": 5 },
+					{ "slot": "visor2", "offset": -2 },
+					{ "slot": "stations/restaurant/fork", "offset": -9 },
+					{ "slot": "stations/Arcade Cabinet/arcade_cabinet_2", "offset": -8 }
+				]
+			}
+		]
+	},
+	"arcade idle": {
+		"slots": {
+			"stations/Arcade Cabinet/arcade_cabinet": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/arcade_cabinet" }
+				]
+			},
+			"stations/Arcade Cabinet/arcade_cabinet_2": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/arcade_cabinet_2" }
+				]
+			},
+			"stations/Arcade Cabinet/screen_fight_01": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/screen_READY_" }
+				]
+			}
+		},
+		"bones": {
+			"hand_R2": {
+				"translate": [
+					{ "x": -17.63, "y": 72.16 }
+				]
+			},
+			"hand_L2": {
+				"translate": [
+					{ "x": 33.89, "y": 136.17 }
+				]
+			},
+			"crew2": {
+				"translate": [
+					{ "y": -127.3 }
+				]
+			},
+			"leg_R_upper_IK2": {
+				"rotate": [
+					{ "value": -8.11 }
+				],
+				"translate": [
+					{ "x": 0.28, "y": -6.38 }
+				]
+			},
+			"leg_L_upper_IK2": {
+				"rotate": [
+					{ "value": -0.81 }
+				]
+			},
+			"hip_root2": {
+				"translate": [
+					{ "x": -0.17, "y": -8.94 }
+				]
+			},
+			"leg_R_lower_IK2": {
+				"rotate": [
+					{ "value": 4.63 }
+				]
+			},
+			"leg_L_lower_IK2": {
+				"rotate": [
+					{ "value": 1.49 }
+				]
+			}
+		},
+		"ik": {
+			"leg_L_bend2": [
+				{ "bendPositive": false }
+			],
+			"leg_R_bend2": [
+				{ "bendPositive": false }
+			]
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "leg_stand_R2", "offset": 5 },
+					{ "slot": "stations/restaurant/fork", "offset": -9 },
+					{ "slot": "stations/Arcade Cabinet/arcade_cabinet_2", "offset": -8 }
+				]
+			}
+		]
+	},
+	"arcade ready": {
+		"slots": {
+			"body_base2": {
+				"attachment": [
+					{ "name": "crewmate/search/body" }
+				]
+			},
+			"crewmate/search/pack": {
+				"attachment": [
+					{ "name": "crewmate/search/pack" }
+				]
+			},
+			"hand_L2": {
+				"attachment": [
+					{ "name": "crewmate/search/hand_L_search" }
+				]
+			},
+			"hand_R2": {
+				"attachment": [
+					{ "name": "crewmate/search/hand_R_search" }
+				]
+			},
+			"leg_stand_L2": {
+				"attachment": [
+					{ "name": "crewmate/search/leg_L_search" }
+				]
+			},
+			"leg_stand_R2": {
+				"attachment": [
+					{ "name": "crewmate/search/leg_R_search" }
+				]
+			},
+			"stations/Arcade Cabinet/arcade_cabinet": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/arcade_cabinet" }
+				]
+			},
+			"stations/Arcade Cabinet/arcade_cabinet_2": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/arcade_cabinet_2" }
+				]
+			},
+			"stations/Arcade Cabinet/screen_fight_01": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/screen_READY_" }
+				]
+			}
+		},
+		"bones": {
+			"hand_R2": {
+				"translate": [
+					{ "x": -17.63, "y": 72.16 }
+				]
+			},
+			"hand_L2": {
+				"translate": [
+					{ "x": 27.94, "y": 134.27 }
+				]
+			},
+			"crew2": {
+				"translate": [
+					{ "y": -127.3 }
+				]
+			},
+			"leg_R_upper_IK2": {
+				"rotate": [
+					{ "value": -8.11 }
+				],
+				"translate": [
+					{ "x": 0.28, "y": -6.38 }
+				]
+			},
+			"leg_L_upper_IK2": {
+				"rotate": [
+					{ "value": -0.81 }
+				]
+			},
+			"hip_root2": {
+				"translate": [
+					{
+						"x": -0.17,
+						"y": -8.94,
+						"curve": [ 0.1, -0.17, 0.191, 0.19, 0.1, -8.94, 0.191, 9.93 ]
+					},
+					{
+						"time": 0.2917,
+						"x": 0.19,
+						"y": 9.93,
+						"curve": [ 0.392, 0.19, 0.483, -0.17, 0.392, 9.93, 0.483, -8.94 ]
+					},
+					{ "time": 0.5833, "x": -0.17, "y": -8.94 }
+				]
+			},
+			"leg_R_lower_IK2": {
+				"rotate": [
+					{ "value": 4.63 }
+				]
+			},
+			"leg_L_lower_IK2": {
+				"rotate": [
+					{ "value": 1.49 }
+				]
+			}
+		},
+		"ik": {
+			"leg_L_bend2": [
+				{ "bendPositive": false }
+			],
+			"leg_R_bend2": [
+				{ "bendPositive": false }
+			]
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "leg_stand_R2", "offset": 5 },
+					{ "slot": "stations/restaurant/fork", "offset": -9 },
+					{ "slot": "stations/Arcade Cabinet/arcade_cabinet_2", "offset": -8 }
+				]
+			}
+		]
+	},
+	"arcade win": {
+		"slots": {
+			"body_base2": {
+				"attachment": [
+					{ "name": "crewmate/search/body" }
+				]
+			},
+			"crewmate/search/pack": {
+				"attachment": [
+					{ "name": "crewmate/search/pack" }
+				]
+			},
+			"hand_L2": {
+				"attachment": [
+					{ "name": "crewmate/hands/hand_L_hold" }
+				]
+			},
+			"hand_R2": {
+				"attachment": [
+					{ "name": "crewmate/hands/hand_R_throw" }
+				]
+			},
+			"leg_stand_L2": {
+				"attachment": [
+					{ "name": "crewmate/search/leg_L_search" }
+				]
+			},
+			"leg_stand_R2": {
+				"attachment": [
+					{ "name": "crewmate/search/leg_R_search" }
+				]
+			},
+			"stations/Arcade Cabinet/arcade_cabinet": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/arcade_cabinet" }
+				]
+			},
+			"stations/Arcade Cabinet/arcade_cabinet_2": {
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/arcade_cabinet_2" }
+				]
+			},
+			"stations/Arcade Cabinet/screen_fight_01": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.375, "color": "ffffffff" },
+					{ "time": 0.5, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "stations/Arcade Cabinet/screen_WIN" }
+				]
+			}
+		},
+		"bones": {
+			"hand_R2": {
+				"rotate": [
+					{ "value": -95.43 }
+				],
+				"translate": [
+					{ "x": 6.69, "y": 102.36 }
+				],
+				"scale": [
+					{ "x": -1 }
+				]
+			},
+			"hand_L2": {
+				"rotate": [
+					{ "value": 253.55 }
+				],
+				"translate": [
+					{ "x": -1.37, "y": 65.46 }
+				],
+				"scale": [
+					{ "x": -1 }
+				]
+			},
+			"crew2": {
+				"translate": [
+					{ "y": -127.3 }
+				]
+			},
+			"hip_root2": {
+				"translate": [
+					{ "time": 0.0833 },
+					{ "time": 0.1667, "x": 28.51, "y": -0.53 },
+					{ "time": 0.25, "curve": "stepped" },
+					{ "time": 0.375 },
+					{ "time": 0.4583, "x": 28.51, "y": -0.53 },
+					{ "time": 0.5417 }
+				]
+			},
+			"leg_L_upper_IK2": {
+				"rotate": [
+					{ "value": -0.81 }
+				]
+			},
+			"leg_R_upper_IK2": {
+				"rotate": [
+					{ "value": -8.11 }
+				],
+				"translate": [
+					{ "x": 0.28, "y": -6.38 }
+				]
+			},
+			"leg_R_bend2": {
+				"translate": [
+					{
+						"time": 0.0833,
+						"curve": [ 0.125, 0, 0.083, 0.31, 0.125, 0, 0.083, 14.1 ]
+					},
+					{
+						"time": 0.125,
+						"x": 0.31,
+						"y": 14.1,
+						"curve": [ 0.167, 0.31, 0.208, 0, 0.167, 14.1, 0.208, 0 ]
+					},
+					{ "time": 0.25, "curve": "stepped" },
+					{
+						"time": 0.3333,
+						"curve": [ 0.417, 0, 0.375, 0.31, 0.417, 0, 0.375, 14.1 ]
+					},
+					{
+						"time": 0.4583,
+						"x": 0.31,
+						"y": 14.1,
+						"curve": [ 0.5, 0.31, 0.583, 0, 0.5, 14.1, 0.583, 0 ]
+					},
+					{ "time": 0.625 }
+				]
+			},
+			"leg_L_bend2": {
+				"translate": [
+					{
+						"time": 0.0833,
+						"curve": [ 0.125, 0, 0.083, -2.5, 0.125, 0, 0.083, -14.09 ]
+					},
+					{
+						"time": 0.125,
+						"x": -2.5,
+						"y": -14.09,
+						"curve": [ 0.167, -2.5, 0.208, 0, 0.167, -14.09, 0.208, 0 ]
+					},
+					{ "time": 0.25, "curve": "stepped" },
+					{
+						"time": 0.3333,
+						"curve": [ 0.417, 0, 0.375, -2.5, 0.417, 0, 0.375, -14.09 ]
+					},
+					{
+						"time": 0.4583,
+						"x": -2.5,
+						"y": -14.09,
+						"curve": [ 0.5, -2.5, 0.583, 0, 0.5, -14.09, 0.583, 0 ]
+					},
+					{ "time": 0.625 }
+				]
+			},
+			"SNS_ground2": {
+				"scale": [
+					{ "x": 1.064, "y": 0.908 },
+					{ "time": 0.125, "x": 0.87, "y": 1.115 },
+					{ "time": 0.25, "x": 1.064, "y": 0.908, "curve": "stepped" },
+					{ "time": 0.4167, "x": 1.064, "y": 0.908 },
+					{ "time": 0.5, "x": 0.87, "y": 1.115 },
+					{ "time": 0.625, "x": 1.064, "y": 0.908 }
+				]
+			},
+			"leg_L_lower_IK2": {
+				"rotate": [
+					{ "value": 1.49 }
+				]
+			},
+			"leg_R_lower_IK2": {
+				"rotate": [
+					{ "value": 4.63 }
+				]
+			}
+		},
+		"ik": {
+			"leg_L_bend2": [
+				{
+					"bendPositive": false,
+					"curve": [ 0.083, 1, 0.056, 1, 0.083, 0, 0.056, 0 ]
+				},
+				{
+					"time": 0.0833,
+					"bendPositive": false,
+					"curve": [ 0.167, 1, 0.167, 1, 0.167, 0, 0.167, 0 ]
+				},
+				{
+					"time": 0.25,
+					"bendPositive": false,
+					"curve": [ 0.375, 1, 0.25, 1, 0.375, 0, 0.25, 0 ]
+				},
+				{
+					"time": 0.3333,
+					"bendPositive": false,
+					"curve": [ 0.458, 1, 0.5, 1, 0.458, 0, 0.5, 0 ]
+				},
+				{ "time": 0.625, "bendPositive": false }
+			],
+			"leg_R_bend2": [
+				{
+					"bendPositive": false,
+					"curve": [ 0.083, 1, 0.056, 1, 0.083, 0, 0.056, 0 ]
+				},
+				{
+					"time": 0.0833,
+					"bendPositive": false,
+					"curve": [ 0.167, 1, 0.167, 1, 0.167, 0, 0.167, 0 ]
+				},
+				{
+					"time": 0.25,
+					"bendPositive": false,
+					"curve": [ 0.375, 1, 0.25, 1, 0.375, 0, 0.25, 0 ]
+				},
+				{
+					"time": 0.3333,
+					"bendPositive": false,
+					"curve": [ 0.458, 1, 0.5, 1, 0.458, 0, 0.5, 0 ]
+				},
+				{ "time": 0.625, "bendPositive": false }
+			]
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "leg_stand_R2", "offset": 5 },
+					{ "slot": "stations/restaurant/fork", "offset": -9 },
+					{ "slot": "stations/Arcade Cabinet/arcade_cabinet_2", "offset": -8 }
+				]
+			}
+		]
+	}
+}
+}

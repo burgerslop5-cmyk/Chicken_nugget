@@ -1,0 +1,126 @@
+Mini_Game_Interactable :: class : Interactable {
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Play Mini Game");
+        this.required_hold_time = 0;
+        if radius <= 0 { radius = 2.5; }
+        if prompt_offset.x == 0 && prompt_offset.y == 0 {
+            prompt_offset = {0, 1.8};
+        }
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if !#alive(player) return false;
+        return !player.mini_game_active && !player.show_shop_ui;
+    }
+
+    on_interact :: method(player: Player) {
+        mini_game_start(player);
+    }
+}
+
+mini_game_start :: proc(player: Player) {
+    player.mini_game_active = true;
+    player.mini_game_time_left = MINI_GAME_DURATION;
+    player.mini_game_score = 0;
+    mini_game_spawn_target(player);
+}
+
+mini_game_spawn_target :: proc(player: Player) {
+    player.mini_game_target_x = rng_range_float(ref player.mini_game_rng, 0.1, 0.9);
+    player.mini_game_target_y = rng_range_float(ref player.mini_game_rng, 0.1, 0.9);
+    player.mini_game_target_age = 0;
+}
+
+mini_game_finish :: proc(player: Player) {
+    player.mini_game_active = false;
+    player.mini_game_result_score = player.mini_game_score;
+    player.mini_game_result_show_until = get_time() + 4;
+}
+
+draw_mini_game_ui :: proc(player: Player) {
+    UIK.begin(UIK.modal(UIK.rect_window(), 15));
+
+    shell := UIK.panel_modal(.BLUE_WITH_FOOTER);
+    shell.gap = 0;
+    UIK.panel_begin(shell);
+
+    exit_h := UIK.title_area(UIK.title_area_desc("Tap the Nugget!"));
+
+    body := UIK.layout_column();
+    body.width = UIK.flex(1);
+    body.height = UIK.flex(1);
+    body.padding = v4{16, 16, 16, 16};
+    body.gap = 10;
+    body.show_background = false;
+    UIK.panel_begin(body);
+
+    stats := UIK.layout_row(UIK.flex(1), UIK.fit(), 16);
+    stats.cross_align = .CENTER;
+    UIK.panel_begin(stats);
+
+    UIK.text(format_string("Time: %s", {format_float(player.mini_game_time_left, decimals=1)}), UIK.text_title());
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+    UIK.text(format_string("Score: %", {player.mini_game_score}), UIK.text_title());
+
+    UIK.panel_end();
+
+    play := UIK.panel_styled(.MODAL_TRANSP_BLACK);
+    play.width = UIK.flex(1);
+    play.height = UIK.flex(1);
+    play.padding = v4{8, 8, 8, 8};
+    UIK.panel_begin(play);
+
+    play_w := 520.0;
+    play_h := 320.0;
+    target_size := 90.0;
+    off_x := (player.mini_game_target_x - 0.5) * (play_w - target_size);
+    off_y := (player.mini_game_target_y - 0.5) * (play_h - target_size);
+
+    UIK.overlay_begin(.CENTER, v2{off_x, off_y});
+
+    target_bg : UIK.Panel_Background_Kind = .BUTTON_SHINY_YELLOW1;
+    if player.nugget_color == 0 { target_bg = .BUTTON_SHINY_RED; }
+    if player.nugget_color == 2 { target_bg = .BUTTON_SHINY_BLUE; }
+    target_d := UIK.widget_desc_button_default(target_bg);
+    target_d.panel.width = UIK.pixels(target_size);
+    target_d.panel.height = UIK.pixels(target_size);
+    target_d.panel.padding = v4{12, 12, 12, 12};
+    target_h := UIK.icon_button("mg_target", nugget_shape_texture(player.nugget_shape), target_d);
+
+    UIK.overlay_end();
+
+    UIK.panel_end();
+
+    UIK.panel_end();
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(exit_h) {
+        mini_game_finish(player);
+    }
+    if UIK.clicked(target_h) {
+        player.mini_game_score += 1;
+        Economy.deposit_currency(player, "Coins", MINI_GAME_COIN_PER_HIT.(s64));
+        mini_game_spawn_target(player);
+    }
+}
+
+draw_mini_game_result :: proc(player: Player) {
+    UIK.begin(UIK.modal(UIK.rect_window_small(), 20));
+
+    shell := UIK.panel_modal(.GREEN);
+    UIK.panel_begin(shell);
+
+    UIK.spacer(UIK.pixels(1), UIK.flex(0.3));
+    UIK.text("Time's Up!", UIK.text_title());
+    UIK.spacer(UIK.pixels(1), UIK.pixels(8));
+    UIK.text(format_string("You hit % nuggets!", {player.mini_game_result_score}), UIK.text_body());
+    UIK.spacer(UIK.pixels(1), UIK.pixels(4));
+    coins_earned := player.mini_game_result_score * MINI_GAME_COIN_PER_HIT.(s64);
+    UIK.text(format_string("Earned % coins", {coins_earned}), UIK.text_body());
+    UIK.spacer(UIK.pixels(1), UIK.flex(0.3));
+
+    UIK.panel_end();
+    UIK.end();
+}
