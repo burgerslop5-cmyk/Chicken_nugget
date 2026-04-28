@@ -1,0 +1,89 @@
+{
+  "game": "Nugget Shop",
+  "description": "Players walk a small map, customize their personal chicken nugget (3 shapes x 3 colors) at the shop, complete a quest by finding 5 hidden gems, and play a whack-a-nugget mini-game for extra coins. Map is intentionally compact with stone-wall borders to hide the void.",
+  "scene_epics": [
+    {
+      "name": "Map Floor and Borders",
+      "status": "pending",
+      "tasks": [
+        { "name": "Tile a compact grass floor across ~16x10 units centered on origin", "done": false },
+        { "name": "Place stone-wall borders along all four edges to hide the void", "done": false },
+        { "name": "Add a few decorative bushes inside the playfield", "done": false }
+      ],
+      "verified": false
+    },
+    {
+      "name": "Shop Area",
+      "status": "pending",
+      "tasks": [
+        { "name": "Place vendor stall as the shop kiosk near map center", "done": false },
+        { "name": "Place a Shop_NPC interactable entity in front of the stall", "done": false },
+        { "name": "Place a wood sign labelling the shop", "done": false }
+      ],
+      "verified": false
+    },
+    {
+      "name": "Hidden Gems",
+      "status": "pending",
+      "tasks": [
+        { "name": "Place 5 gem entities scattered around the map (corners + behind shop)", "done": false }
+      ],
+      "verified": false
+    },
+    {
+      "name": "Mini-Game Arena",
+      "status": "pending",
+      "tasks": [
+        { "name": "Place an arcade cabinet entity as the mini-game starter", "done": false },
+        { "name": "Place a wood sign for the mini-game", "done": false }
+      ],
+      "verified": false
+    }
+  ],
+  "script_epics": [
+    {
+      "name": "Player Nugget Visual",
+      "status": "pending",
+      "tasks": [
+        { "name": "Add Nugget_Shape and Nugget_Color enums + persisted fields to Player", "done": false },
+        { "name": "Spawn a child Sprite_Renderer entity above each player showing their shape, tinted by color", "done": false },
+        { "name": "Update sprite when shape/color changes; persist via Save", "done": false }
+      ],
+      "gate_test": "test_gate_player_nugget_visual",
+      "gate_passed": false
+    },
+    {
+      "name": "Customization Shop",
+      "status": "pending",
+      "tasks": [
+        { "name": "Implement Shop_NPC : Interactable that flips player.show_shop", "done": false },
+        { "name": "Draw UIK shop modal with 3 shape buttons and 3 color buttons; live preview", "done": false },
+        { "name": "Persist selection on apply, play SFX on selection change", "done": false }
+      ],
+      "gate_test": "test_gate_customization_shop",
+      "gate_passed": false
+    },
+    {
+      "name": "Hidden Gems Quest",
+      "status": "pending",
+      "tasks": [
+        { "name": "Implement Gem : Interactable that awards 25 coins and increments quest counter on the player", "done": false },
+        { "name": "Each gem only collectible once per player (server-tracked id list)", "done": false },
+        { "name": "Draw UIK quest tracker on the HUD (X / 5 collected) plus completion bonus 50 coins", "done": false }
+      ],
+      "gate_test": "test_gate_hidden_gems_quest",
+      "gate_passed": false
+    },
+    {
+      "name": "Whack-a-Nugget Mini-Game",
+      "status": "pending",
+      "tasks": [
+        { "name": "Implement Minigame_Starter : Interactable that begins a 15s round on the player", "done": false },
+        { "name": "Spawn nugget targets at random screen positions; click each to score a coin", "done": false },
+        { "name": "Show timer + score HUD during the round; award coins at the end", "done": false }
+      ],
+      "gate_test": "test_gate_minigame",
+      "gate_passed": false
+    }
+  ]
+}

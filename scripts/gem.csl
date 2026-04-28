@@ -1,0 +1,45 @@
+Gem :: class : Interactable {
+    gem_id: int @ao_serialize;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Collect Gem");
+        radius = 1.2;
+        required_hold_time = 0;
+        if prompt_offset.x == 0 && prompt_offset.y == 0 {
+            prompt_offset = {0, 0.8};
+        }
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if player == null return false;
+        if gem_id < 0 || gem_id >= GEM_COUNT return false;
+        if player.gems_collected[gem_id] return false;
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if player == null return;
+        if gem_id < 0 || gem_id >= GEM_COUNT return;
+        if player.gems_collected[gem_id] return;
+
+        player.collect_gem(gem_id);
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.7;
+        desc.speed_perturb = 0.1;
+        SFX.play(get_asset(SFX_Asset, "EvilNintendo_coin-coin_collect_b70e2b.wav"), desc);
+
+        all_collected := true;
+        for i: 0..GEM_COUNT - 1 {
+            if !player.gems_collected[i] all_collected = false;
+        }
+        if all_collected {
+            win_desc := SFX.default_sfx_desc();
+            win_desc.entity_to_follow = player.entity.id;
+            win_desc.volume = 0.6;
+            SFX.play(get_asset(SFX_Asset, "win_0a320f.wav"), win_desc);
+        }
+    }
+}

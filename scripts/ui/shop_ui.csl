@@ -1,0 +1,111 @@
+Shop_Handles :: struct {
+    exit: UIK.Interact_Handle;
+    shape_circle: UIK.Interact_Handle;
+    shape_star: UIK.Interact_Handle;
+    shape_heart: UIK.Interact_Handle;
+    color_red: UIK.Interact_Handle;
+    color_yellow: UIK.Interact_Handle;
+    color_blue: UIK.Interact_Handle;
+}
+
+draw_shop_ui :: proc(player: Player) {
+    if player == null return;
+
+    UIK.begin(UIK.modal(UIK.rect_window(), 15));
+
+    handles: Shop_Handles;
+
+    shell := UIK.panel_modal(.BLUE_WITH_FOOTER);
+    shell.gap = 0;
+    UIK.panel_begin(shell);
+
+    title_desc := UIK.title_area_desc("Customize Your Nugget");
+    handles.exit = UIK.title_area(title_desc);
+
+    body := UIK.layout_column();
+    body.width = UIK.flex(1);
+    body.height = UIK.flex(1);
+    body.padding = v4{20, 20, 20, 20};
+    body.gap = 20;
+    body.show_background = false;
+    UIK.panel_begin(body);
+
+    preview_box := UIK.layout_centered(UIK.flex(1), UIK.pixels(180));
+    preview_box.show_background = true;
+    preview_box.background = .MODAL_TRANSP_BLACK;
+    UIK.panel_begin(preview_box);
+    UIK.image_fitted(nugget_shape_texture(player.nugget_shape), UIK.image_desc(.CONTAIN), nugget_color_value(player.nugget_color));
+    UIK.panel_end();
+
+    UIK.text(format_string("%  -  %", {nugget_shape_name(player.nugget_shape), nugget_color_name(player.nugget_color)}), UIK.text_title());
+
+    UIK.divider(2.0, {1, 1, 1, 0.3});
+
+    UIK.text("Shape", UIK.text_title());
+    shape_row := UIK.layout_row(UIK.flex(1), UIK.pixels(120), 12);
+    shape_row.show_background = false;
+    UIK.panel_begin(shape_row);
+    handles.shape_circle = draw_shape_pick_button(player, "shape_circle", .CIRCLE);
+    handles.shape_star = draw_shape_pick_button(player, "shape_star", .STAR);
+    handles.shape_heart = draw_shape_pick_button(player, "shape_heart", .HEART);
+    UIK.panel_end();
+
+    UIK.text("Color", UIK.text_title());
+    color_row := UIK.layout_row(UIK.flex(1), UIK.pixels(90), 12);
+    color_row.show_background = false;
+    UIK.panel_begin(color_row);
+    handles.color_red = draw_color_pick_button(player, "color_red", .RED);
+    handles.color_yellow = draw_color_pick_button(player, "color_yellow", .YELLOW);
+    handles.color_blue = draw_color_pick_button(player, "color_blue", .BLUE);
+    UIK.panel_end();
+
+    UIK.panel_end();
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(handles.exit) {
+        player.show_shop = false;
+        play_ui_click(player);
+        return;
+    }
+
+    if UIK.clicked(handles.shape_circle) { player.set_nugget_shape(.CIRCLE); play_ui_click(player); }
+    if UIK.clicked(handles.shape_star)   { player.set_nugget_shape(.STAR);   play_ui_click(player); }
+    if UIK.clicked(handles.shape_heart)  { player.set_nugget_shape(.HEART);  play_ui_click(player); }
+    if UIK.clicked(handles.color_red)    { player.set_nugget_color(.RED);    play_ui_click(player); }
+    if UIK.clicked(handles.color_yellow) { player.set_nugget_color(.YELLOW); play_ui_click(player); }
+    if UIK.clicked(handles.color_blue)   { player.set_nugget_color(.BLUE);   play_ui_click(player); }
+}
+
+draw_shape_pick_button :: proc(player: Player, id: string, shape: Nugget_Shape) -> UIK.Interact_Handle {
+    bg : UIK.Panel_Background_Kind = .BUTTON_BASIC_GREY;
+    if player.nugget_shape == shape {
+        bg = .BUTTON_BASIC_YELLOW1;
+    }
+    d := UIK.widget_desc_button_auto_default(bg);
+    d.panel.width = UIK.flex(1);
+    d.panel.height = UIK.flex(1);
+    return UIK.icon_button_label(id, nugget_shape_texture(shape), nugget_shape_name(shape), d);
+}
+
+draw_color_pick_button :: proc(player: Player, id: string, color: Nugget_Color) -> UIK.Interact_Handle {
+    bg : UIK.Panel_Background_Kind = .BUTTON_BASIC_GREY;
+    if player.nugget_color == color {
+        switch color {
+            case .RED:    bg = .BUTTON_BASIC_RED;
+            case .YELLOW: bg = .BUTTON_BASIC_YELLOW1;
+            case .BLUE:   bg = .BUTTON_BASIC_BLUE;
+        }
+    }
+    d := UIK.widget_desc_button_default(bg);
+    d.panel.width = UIK.flex(1);
+    d.panel.height = UIK.flex(1);
+    return UIK.button(id, nugget_color_name(color), d);
+}
+
+play_ui_click :: proc(player: Player) {
+    if !player.is_local() return;
+    desc := SFX.default_sfx_desc();
+    desc.volume = 0.4;
+    SFX.play(get_asset(SFX_Asset, "ui_click_2615de.wav"), desc);
+}

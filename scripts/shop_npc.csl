@@ -1,0 +1,28 @@
+Shop_NPC :: class : Interactable {
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Customize Nugget");
+        radius = 1.8;
+        required_hold_time = 0;
+        if prompt_offset.x == 0 && prompt_offset.y == 0 {
+            prompt_offset = {0, 1.5};
+        }
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if player == null return false;
+        if player.show_shop return false;
+        if player.minigame_active return false;
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if player == null return;
+        player.show_shop = true;
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.5;
+        SFX.play(get_asset(SFX_Asset, "ui_click_2615de.wav"), desc);
+    }
+}

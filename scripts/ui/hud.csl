@@ -1,0 +1,51 @@
+draw_hud :: proc(player: Player) {
+    if player == null return;
+    draw_topbar(player);
+    draw_quest_tracker(player);
+}
+
+draw_topbar :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+
+    bar := UIK.layout_row();
+    bar.width = UIK.flex(1);
+    bar.height = UIK.flex(1);
+    bar.padding = v4{8, 16, 8, 16};
+    bar.gap = 16;
+    bar.cross_align = .CENTER;
+    bar.show_background = false;
+    UIK.panel_begin(bar);
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    coin := get_asset(Texture_Asset, "Gold Coin Icon_d3f0f3.png");
+    UIK.currency(coin, Economy.get_balance(player, "Coins"), UIK.text_title());
+
+    UIK.panel_end();
+    UIK.end();
+}
+
+draw_quest_tracker :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_stats()));
+
+    panel := UIK.panel_modal(.TRANSP_BLACK);
+    panel.width = UIK.flex(1);
+    panel.height = UIK.fit();
+    panel.padding = v4{14, 12, 14, 12};
+    panel.gap = 6;
+    UIK.panel_begin(panel);
+
+    collected := player.gems_collected_count();
+
+    UIK.text("Hidden Gem Quest", UIK.text_title());
+    UIK.text(format_string("% / % collected", {collected, GEM_COUNT}), UIK.text_body());
+
+    if collected >= GEM_COUNT {
+        UIK.text("Complete! +50 bonus coins", UIK.text_body());
+    } else {
+        UIK.text(format_string("Find % more around the shop!", {GEM_COUNT - collected}), UIK.text_body());
+    }
+
+    UIK.panel_end();
+    UIK.end();
+}

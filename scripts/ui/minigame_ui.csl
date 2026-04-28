@@ -1,0 +1,88 @@
+Minigame_Cell_Handles :: struct {
+    cells: [MINIGAME_GRID_CELLS]UIK.Interact_Handle;
+}
+
+draw_minigame_ui :: proc(player: Player) {
+    if player == null return;
+
+    UIK.begin(UIK.modal(UIK.rect_window(), 14));
+
+    handles: Minigame_Cell_Handles;
+
+    shell := UIK.panel_modal(.TRANSP_BLACK);
+    shell.gap = 0;
+    UIK.panel_begin(shell);
+
+    title_desc := UIK.title_area_desc("Whack-a-Nugget");
+    title_desc.style = .NONE;
+    UIK.title_area(title_desc);
+
+    header := UIK.layout_row(UIK.flex(1), UIK.pixels(72), 16);
+    header.padding = v4{16, 10, 16, 10};
+    header.cross_align = .CENTER;
+    header.show_background = false;
+    UIK.panel_begin(header);
+
+    time_left := player.minigame_time_left;
+    if time_left < 0 time_left = 0;
+    UIK.text(format_string("Time: %", {format_float(time_left, decimals=1)}), UIK.text_title());
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    coin := get_asset(Texture_Asset, "Gold Coin Icon_d3f0f3.png");
+    payout := player.minigame_score * MINIGAME_HIT_REWARD;
+    UIK.currency(coin, payout.(s64), UIK.text_title());
+
+    UIK.panel_end();
+
+    UIK.divider(2.0, {1, 1, 1, 0.3});
+
+    grid := UIK.layout_column();
+    grid.width = UIK.flex(1);
+    grid.height = UIK.flex(1);
+    grid.padding = v4{16, 16, 16, 16};
+    grid.gap = 14;
+    grid.show_background = false;
+    UIK.panel_begin(grid);
+
+    nugget_tex := nugget_shape_texture(player.nugget_shape);
+    nugget_tint := nugget_color_value(player.nugget_color);
+
+    for r: 0..MINIGAME_GRID_ROWS - 1 {
+        row := UIK.layout_row(UIK.flex(1), UIK.flex(1), 14);
+        row.show_background = false;
+        UIK.panel_begin(row);
+        for c: 0..MINIGAME_GRID_COLS - 1 {
+            cell_index := r * MINIGAME_GRID_COLS + c;
+            is_active := cell_index == player.minigame_active_cell;
+            handles.cells[cell_index] = draw_minigame_cell(format_string("mg_cell_%", {cell_index}), is_active, nugget_tex, nugget_tint);
+        }
+        UIK.panel_end();
+    }
+
+    UIK.panel_end();
+    UIK.panel_end();
+    UIK.end();
+
+    for i: 0..MINIGAME_GRID_CELLS - 1 {
+        if UIK.clicked(handles.cells[i]) {
+            if i == player.minigame_active_cell {
+                player.register_minigame_hit();
+            }
+        }
+    }
+}
+
+draw_minigame_cell :: proc(id: string, is_active: bool, icon: Texture_Asset, tint: v4) -> UIK.Interact_Handle {
+    bg : UIK.Panel_Background_Kind = .BUTTON_BASIC_GREY;
+    if is_active bg = .BUTTON_BASIC_GREEN;
+
+    d := UIK.widget_desc_button_default(bg);
+    d.panel.width = UIK.flex(1);
+    d.panel.height = UIK.flex(1);
+
+    if is_active {
+        return UIK.icon_button(id, icon, d);
+    }
+    return UIK.button(id, "", d);
+}
