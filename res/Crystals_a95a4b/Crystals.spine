@@ -1,0 +1,1664 @@
+{
+"skeleton": { "hash": "M+US9+sk0bk", "spine": "4.0.64", "x": -148.92, "y": -89.11, "width": 311, "height": 389 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "CrystalBody", "parent": "root" },
+	{ "name": "Shards", "parent": "root" },
+	{ "name": "Shard1", "parent": "Shards", "x": -23.43, "y": 30.69, "transform": "noScale" },
+	{ "name": "Shard2", "parent": "Shards", "x": 11.86, "y": 39.58, "transform": "noScale" },
+	{ "name": "Shard3", "parent": "Shards", "x": -7.98, "y": 37.33, "transform": "noScale" },
+	{ "name": "Shard4", "parent": "Shards", "x": 31.81, "y": 25.16, "transform": "noScale" },
+	{ "name": "Shard5", "parent": "Shards", "x": -36.21, "y": 18.61, "transform": "noScale" },
+	{ "name": "Shard6", "parent": "Shards", "x": 39.89, "y": 3.07, "transform": "noScale" },
+	{ "name": "Shard7", "parent": "Shards", "x": -44.12, "y": 3.37, "transform": "noScale" },
+	{ "name": "Shards2", "parent": "root", "y": -14.79, "scaleX": -1 },
+	{ "name": "Shard8", "parent": "Shards2", "x": -23.43, "y": 30.69, "transform": "noScale" },
+	{ "name": "Shard9", "parent": "Shards2", "x": 11.86, "y": 39.58, "transform": "noScale" },
+	{ "name": "Shard10", "parent": "Shards2", "x": -7.98, "y": 37.33, "transform": "noScale" },
+	{ "name": "Shard11", "parent": "Shards2", "x": 31.81, "y": 25.16, "transform": "noScale" },
+	{ "name": "Shard12", "parent": "Shards2", "x": -36.21, "y": 18.61, "transform": "noScale" },
+	{ "name": "Shard13", "parent": "Shards2", "x": 39.89, "y": 3.07, "transform": "noScale" },
+	{ "name": "Shard14", "parent": "Shards2", "x": -44.12, "y": 3.37, "transform": "noScale" }
+],
+"slots": [
+	{ "name": "CrystalBody", "bone": "CrystalBody", "attachment": "Crystal" },
+	{ "name": "Shard1", "bone": "Shard1" },
+	{ "name": "Shard8", "bone": "Shard8" },
+	{ "name": "Shard2", "bone": "Shard2" },
+	{ "name": "Shard9", "bone": "Shard9" },
+	{ "name": "Shard3", "bone": "Shard3" },
+	{ "name": "Shard10", "bone": "Shard10" },
+	{ "name": "Shard4", "bone": "Shard4" },
+	{ "name": "Shard11", "bone": "Shard11" },
+	{ "name": "Shard5", "bone": "Shard5" },
+	{ "name": "Shard12", "bone": "Shard12" },
+	{ "name": "Shard6", "bone": "Shard6" },
+	{ "name": "Shard13", "bone": "Shard13" },
+	{ "name": "Shard7", "bone": "Shard7" },
+	{ "name": "Shard14", "bone": "Shard14" }
+],
+"skins": [
+	{
+		"name": "blue1",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/blue_crystals/huge_blue_crystals1", "x": 6.58, "y": 105.39, "width": 311, "height": 389 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			}
+		}
+	},
+	{
+		"name": "blue2",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/blue_crystals/huge_blue_crystals2", "x": 4.06, "y": 62.28, "width": 276, "height": 291 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			}
+		}
+	},
+	{
+		"name": "blue3",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/blue_crystals/huge_blue_crystals3", "x": -18.47, "y": 57.44, "width": 317, "height": 315 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits2", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits2", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits2", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits2", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits2", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits2", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			}
+		}
+	},
+	{
+		"name": "blue4",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/blue_crystals/normal_blue_crystals", "y": 44, "width": 182, "height": 204 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits3", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			}
+		}
+	},
+	{
+		"name": "blue5",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/blue_crystals/small_blue_crystals1", "x": 0.5, "y": 21, "width": 149, "height": 152 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits4", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			}
+		}
+	},
+	{
+		"name": "blue6",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/blue_crystals/small_blue_crystals2", "x": 12.5, "y": 52.5, "width": 171, "height": 197 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits7", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits7", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits7", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits7", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits5", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			}
+		}
+	},
+	{
+		"name": "blue7",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/blue_crystals/small_blue_crystals3", "x": 0.5, "y": 41, "width": 157, "height": 180 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits7", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits8", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits8", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits7", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "name": "images/blue_crystals/blue_crystal_bits7", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "name": "images/blue_crystals/blue_crystal_bits8", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/blue_crystals/blue_crystal_bits8", "path": "images/blue_crystals/blue_crystal_bits3", "width": 26, "height": 26 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/blue_crystals/blue_crystal_bits7", "path": "images/blue_crystals/blue_crystal_bits2", "width": 31, "height": 36 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/blue_crystals/blue_crystal_bits6", "path": "images/blue_crystals/blue_crystal_bits1", "width": 17, "height": 17 }
+			}
+		}
+	},
+	{
+		"name": "green1",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/green_crystals/normal_green_crystals", "x": 18.75, "y": 37.5, "width": 299, "height": 216 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			}
+		}
+	},
+	{
+		"name": "green2",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/green_crystals/huge_green_crystals", "x": 0.5, "y": 97.5, "width": 302, "height": 313 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			}
+		}
+	},
+	{
+		"name": "green3",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/green_crystals/smalll_green_crystals1", "x": 0.5, "y": 29, "width": 149, "height": 152 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			}
+		}
+	},
+	{
+		"name": "green4",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/green_crystals/smalll_green_crystals2", "x": -5.58, "y": 14.2, "width": 153, "height": 206 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			}
+		}
+	},
+	{
+		"name": "green5",
+		"attachments": {
+			"CrystalBody": {
+				"Crystal": { "name": "images/green_crystals/smalll_green_crystals3", "x": 22.81, "y": 37, "width": 151, "height": 193 }
+			},
+			"Shard1": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard2": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard3": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard4": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard5": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard6": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard7": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard8": {
+				"images/green_crystals/green_crystals_bits": { "width": 19, "height": 18 }
+			},
+			"Shard9": {
+				"images/green_crystals/green_crystals_shards1": { "width": 43, "height": 38 }
+			},
+			"Shard10": {
+				"images/green_crystals/green_crystals_shards2": { "width": 32, "height": 39 }
+			},
+			"Shard11": {
+				"images/green_crystals/green_crystals_shards3": { "width": 49, "height": 44 }
+			},
+			"Shard12": {
+				"images/green_crystals/green_crystals_shards4": { "name": "images/green_crystals/green_crystals_shards2", "path": "images/green_crystals/green_crystals_shards1", "width": 43, "height": 38 }
+			},
+			"Shard13": {
+				"images/green_crystals/Green_crystals_shards5": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			},
+			"Shard14": {
+				"images/green_crystals/green_crystals_shards6": { "name": "images/green_crystals/green_crystals_bits2", "path": "images/green_crystals/green_crystals_bits", "width": 19, "height": 18 }
+			}
+		}
+	}
+],
+"animations": {
+	"Hit": {
+		"slots": {
+			"Shard1": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_bits" }
+				]
+			},
+			"Shard2": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards1" }
+				]
+			},
+			"Shard3": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards2" }
+				]
+			},
+			"Shard4": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards3" }
+				]
+			},
+			"Shard5": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards4" }
+				]
+			},
+			"Shard6": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/Green_crystals_shards5" }
+				]
+			},
+			"Shard7": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards6" }
+				]
+			}
+		},
+		"bones": {
+			"CrystalBody": {
+				"translate": [
+					{
+						"curve": [ 0.022, -1.26, 0.044, -3.79, 0.022, 0, 0.044, 0 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -3.79,
+						"curve": [ 0.089, -3.79, 0.111, 2.27, 0.089, 0, 0.111, 0 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 2.27,
+						"curve": [ 0.156, 2.27, 0.178, 0.76, 0.156, 0, 0.178, 0 ]
+					},
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.011, 1.013, 0.022, 1.029, 0.011, 0.987, 0.022, 0.969 ]
+					},
+					{
+						"time": 0.0333,
+						"x": 1.02,
+						"y": 0.98,
+						"curve": [ 0.056, 1.002, 0.078, 0.989, 0.056, 1.003, 0.078, 1.022 ]
+					},
+					{
+						"time": 0.1,
+						"x": 0.992,
+						"y": 1.015,
+						"curve": [ 0.133, 0.997, 0.167, 1, 0.133, 1.005, 0.167, 1 ]
+					},
+					{ "time": 0.2 }
+				]
+			},
+			"Shard1": {
+				"rotate": [
+					{},
+					{
+						"time": 0.4,
+						"value": 360,
+						"curve": [ 0.434, 270.79, 0.578, 272.96 ]
+					},
+					{ "time": 0.6667, "value": 272.96 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.2167, "value": -0.32 },
+					{ "time": 0.4 },
+					{ "time": 0.6667, "value": -4.25 }
+				],
+				"translatey": [
+					{
+						"curve": [ 0.072, 17.43, 0.144, 26.15 ]
+					},
+					{
+						"time": 0.2167,
+						"value": 26.15,
+						"curve": [ 0.276, 26.15, 0.341, 17.43 ]
+					},
+					{ "time": 0.4 },
+					{ "time": 0.4667, "value": 126.93 },
+					{ "time": 0.55 },
+					{ "time": 0.6167, "value": 32.83 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Shard2": {
+				"rotate": [
+					{},
+					{
+						"time": 0.35,
+						"value": 360,
+						"curve": [ 0.384, 270.79, 0.528, 272.96 ]
+					},
+					{ "time": 0.6333, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.35 },
+					{ "time": 0.6333, "value": 4.55 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.35 },
+					{ "time": 0.45, "value": 44.45 },
+					{ "time": 0.5167, "value": -66.38 },
+					{ "time": 0.5667, "value": -13.83 },
+					{ "time": 0.6333, "value": -116.16 }
+				]
+			},
+			"Shard3": {
+				"rotate": [
+					{},
+					{
+						"time": 0.3667,
+						"value": 360,
+						"curve": [ 0.4, 270.79, 0.45, 272.96 ]
+					},
+					{ "time": 0.55, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 },
+					{ "time": 0.55, "value": -2.84 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 },
+					{ "time": 0.4333, "value": 25.89 },
+					{ "time": 0.5, "value": -138.29 },
+					{ "time": 0.55, "value": -177.01 }
+				]
+			},
+			"Shard4": {
+				"rotate": [
+					{},
+					{
+						"time": 0.4,
+						"value": 360,
+						"curve": [ 0.434, 270.79, 0.511, 272.96 ]
+					},
+					{ "time": 0.6, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.6, "value": 2.84 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.45, "value": 44.25 },
+					{ "time": 0.5167, "value": -38.72 },
+					{ "time": 0.55 },
+					{ "time": 0.6, "value": -38.72 }
+				]
+			},
+			"Shard5": {
+				"rotate": [
+					{},
+					{
+						"time": 0.35,
+						"value": 360,
+						"curve": [ 0.384, 270.79, 0.428, 272.96 ]
+					},
+					{ "time": 0.5333, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.35 },
+					{ "time": 0.5333, "value": -2.28 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.35 },
+					{ "time": 0.4167, "value": 94.03 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Shard6": {
+				"rotate": [
+					{},
+					{
+						"time": 0.35,
+						"value": 360,
+						"curve": [ 0.384, 270.79, 0.528, 272.96 ]
+					},
+					{ "time": 0.6333, "value": 272.96 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.35, "value": 5.47 },
+					{ "time": 0.6333, "value": 10.94 }
+				],
+				"translatey": [
+					{
+						"curve": [ 0.059, 30.78, 0.124, 46.16 ]
+					},
+					{
+						"time": 0.1833,
+						"value": 46.16,
+						"curve": [ 0.243, 46.16, 0.291, 30.78 ]
+					},
+					{ "time": 0.35 },
+					{ "time": 0.4333, "value": 126.93 },
+					{ "time": 0.5167 },
+					{ "time": 0.5667, "value": 32.83 },
+					{ "time": 0.6333 }
+				]
+			},
+			"Shard7": {
+				"rotate": [
+					{},
+					{
+						"time": 0.3667,
+						"value": 360,
+						"curve": [ 0.4, 270.79, 0.55, 272.96 ]
+					},
+					{ "time": 0.65, "value": 272.96 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.2167, "value": -4.21 },
+					{ "time": 0.3667, "value": -6.17 },
+					{ "time": 0.65, "value": -12.34 }
+				],
+				"translatey": [
+					{
+						"curve": [ 0.072, 11.23, 0.111, 16.84 ]
+					},
+					{
+						"time": 0.1833,
+						"value": 16.84,
+						"curve": [ 0.249, 16.84, 0.301, 11.23 ]
+					},
+					{ "time": 0.3667 },
+					{ "time": 0.45, "value": 126.93 },
+					{ "time": 0.5333 },
+					{ "time": 0.6, "value": 32.83 },
+					{ "time": 0.65 }
+				]
+			},
+			"Shards": {
+				"translate": [
+					{
+						"y": -17.41,
+						"curve": [ 0.059, 0, 0.124, 0, 0.061, 1.06, 0.122, 10.3 ]
+					},
+					{
+						"time": 0.1833,
+						"y": 10.3,
+						"curve": [ 0.243, 0, 0.307, 0, 0.244, 10.3, 0.306, -8.53 ]
+					},
+					{ "time": 0.3667, "y": -46.19 }
+				],
+				"scalex": [
+					{
+						"value": 0.079,
+						"curve": [ 0.059, 0.708, 0.14, 1.523 ]
+					},
+					{ "time": 0.1833, "value": 1.757 },
+					{ "time": 0.3667, "value": 2.237 },
+					{ "time": 0.5167, "value": 2.349 }
+				],
+				"scaley": [
+					{
+						"value": 0.079,
+						"curve": [ 0.061, 0.993, 0.122, 1.45 ]
+					},
+					{
+						"time": 0.1833,
+						"value": 1.45,
+						"curve": [ 0.243, 1.45, 0.307, 1.004 ]
+					},
+					{ "time": 0.3667, "value": 0.111 }
+				]
+			}
+		}
+	},
+	"Idle": {
+		"bones": {
+			"CrystalBody": {
+				"translate": [
+					{}
+				]
+			}
+		}
+	},
+	"Shatter": {
+		"slots": {
+			"CrystalBody": {
+				"rgb": [
+					{ "time": 0.1, "color": "ffffff" }
+				],
+				"alpha": [
+					{
+						"time": 0.1,
+						"value": 1,
+						"curve": [ 0.161, 0.33, 0.222, 0 ]
+					},
+					{ "time": 0.2833, "value": 0 }
+				]
+			},
+			"Shard1": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_bits" }
+				]
+			},
+			"Shard2": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards1" }
+				]
+			},
+			"Shard3": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards2" }
+				]
+			},
+			"Shard4": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards3" }
+				]
+			},
+			"Shard5": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards4" }
+				]
+			},
+			"Shard6": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/Green_crystals_shards5" }
+				]
+			},
+			"Shard7": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0833, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.55, "color": "ffffffff" },
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards6" }
+				]
+			},
+			"Shard8": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6167, "color": "ffffffff" },
+					{ "time": 0.9333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_bits" }
+				]
+			},
+			"Shard9": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6167, "color": "ffffffff" },
+					{ "time": 0.9333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards1" }
+				]
+			},
+			"Shard10": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6167, "color": "ffffffff" },
+					{ "time": 0.9333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards2" }
+				]
+			},
+			"Shard11": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6167, "color": "ffffffff" },
+					{ "time": 0.9333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards3" }
+				]
+			},
+			"Shard12": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6167, "color": "ffffffff" },
+					{ "time": 0.9333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards4" }
+				]
+			},
+			"Shard13": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6167, "color": "ffffffff" },
+					{ "time": 0.9333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/Green_crystals_shards5" }
+				]
+			},
+			"Shard14": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6167, "color": "ffffffff" },
+					{ "time": 0.9333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "images/green_crystals/green_crystals_shards6" }
+				]
+			}
+		},
+		"bones": {
+			"CrystalBody": {
+				"translate": [
+					{
+						"curve": [ 0.022, -1.26, 0.044, -3.79, 0.022, 0, 0.044, 0 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -3.79,
+						"curve": [ 0.089, -3.79, 0.111, 2.27, 0.089, 0, 0.111, 0 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 2.27,
+						"curve": [ 0.156, 2.27, 0.178, 0.76, 0.156, 0, 0.178, 0 ]
+					},
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.006, 1.007, 0.028, 1.12, 0.006, 0.993, 0.028, 0.926 ]
+					},
+					{
+						"time": 0.0333,
+						"x": 1.125,
+						"y": 0.921,
+						"curve": [ 0.039, 1.129, 0.078, 0.929, 0.039, 0.916, 0.078, 1.146 ]
+					},
+					{
+						"time": 0.1,
+						"x": 0.932,
+						"y": 1.139,
+						"curve": [ 0.133, 0.937, 0.25, 0.629, 0.133, 1.129, 0.25, 0.629 ]
+					},
+					{ "time": 0.2833, "x": 0.629, "y": 0.629 }
+				]
+			},
+			"Shard1": {
+				"rotate": [
+					{},
+					{
+						"time": 0.4,
+						"value": 360,
+						"curve": [ 0.434, 270.79, 0.578, 272.96 ]
+					},
+					{ "time": 0.6667, "value": 272.96 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.2167, "value": -0.32 },
+					{ "time": 0.4 },
+					{ "time": 0.6667, "value": -4.25 }
+				],
+				"translatey": [
+					{
+						"curve": [ 0.072, 17.43, 0.144, 26.15 ]
+					},
+					{
+						"time": 0.2167,
+						"value": 26.15,
+						"curve": [ 0.276, 26.15, 0.341, 17.43 ]
+					},
+					{ "time": 0.4 },
+					{ "time": 0.4667, "value": 126.93 },
+					{ "time": 0.55 },
+					{ "time": 0.6167, "value": 32.83 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Shard2": {
+				"rotate": [
+					{},
+					{
+						"time": 0.35,
+						"value": 360,
+						"curve": [ 0.384, 270.79, 0.528, 272.96 ]
+					},
+					{ "time": 0.6333, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.35 },
+					{ "time": 0.6333, "value": 4.55 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.35 },
+					{ "time": 0.45, "value": 44.45 },
+					{ "time": 0.5167, "value": -66.38 },
+					{ "time": 0.5667, "value": -13.83 },
+					{ "time": 0.6333, "value": -116.16 }
+				]
+			},
+			"Shard3": {
+				"rotate": [
+					{},
+					{
+						"time": 0.3667,
+						"value": 360,
+						"curve": [ 0.4, 270.79, 0.45, 272.96 ]
+					},
+					{ "time": 0.55, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 },
+					{ "time": 0.55, "value": -2.84 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 },
+					{ "time": 0.4333, "value": 25.89 },
+					{ "time": 0.5, "value": -138.29 },
+					{ "time": 0.55, "value": -177.01 }
+				]
+			},
+			"Shard4": {
+				"rotate": [
+					{},
+					{
+						"time": 0.4,
+						"value": 360,
+						"curve": [ 0.434, 270.79, 0.511, 272.96 ]
+					},
+					{ "time": 0.6, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.6, "value": 2.84 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.45, "value": 44.25 },
+					{ "time": 0.5167, "value": -38.72 },
+					{ "time": 0.55 },
+					{ "time": 0.6, "value": -38.72 }
+				]
+			},
+			"Shard5": {
+				"rotate": [
+					{},
+					{
+						"time": 0.35,
+						"value": 360,
+						"curve": [ 0.384, 270.79, 0.428, 272.96 ]
+					},
+					{ "time": 0.5333, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.35 },
+					{ "time": 0.5333, "value": -2.28 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.35 },
+					{ "time": 0.4167, "value": 94.03 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Shard6": {
+				"rotate": [
+					{},
+					{
+						"time": 0.35,
+						"value": 360,
+						"curve": [ 0.384, 270.79, 0.528, 272.96 ]
+					},
+					{ "time": 0.6333, "value": 272.96 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.35, "value": 5.47 },
+					{ "time": 0.6333, "value": 10.94 }
+				],
+				"translatey": [
+					{
+						"curve": [ 0.059, 30.78, 0.124, 46.16 ]
+					},
+					{
+						"time": 0.1833,
+						"value": 46.16,
+						"curve": [ 0.243, 46.16, 0.291, 30.78 ]
+					},
+					{ "time": 0.35 },
+					{ "time": 0.4333, "value": 126.93 },
+					{ "time": 0.5167 },
+					{ "time": 0.5667, "value": 32.83 },
+					{ "time": 0.6333 }
+				]
+			},
+			"Shard7": {
+				"rotate": [
+					{},
+					{
+						"time": 0.3667,
+						"value": 360,
+						"curve": [ 0.4, 270.79, 0.55, 272.96 ]
+					},
+					{ "time": 0.65, "value": 272.96 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.2167, "value": -4.21 },
+					{ "time": 0.3667, "value": -6.17 },
+					{ "time": 0.65, "value": -12.34 }
+				],
+				"translatey": [
+					{
+						"curve": [ 0.072, 11.23, 0.111, 16.84 ]
+					},
+					{
+						"time": 0.1833,
+						"value": 16.84,
+						"curve": [ 0.249, 16.84, 0.301, 11.23 ]
+					},
+					{ "time": 0.3667 },
+					{ "time": 0.45, "value": 126.93 },
+					{ "time": 0.5333 },
+					{ "time": 0.6, "value": 32.83 },
+					{ "time": 0.65 }
+				]
+			},
+			"Shards": {
+				"translatex": [
+					{},
+					{ "time": 0.3667, "value": -20.09 }
+				],
+				"translatey": [
+					{
+						"value": -17.41,
+						"curve": [ 0.061, 1.06, 0.122, 10.3 ]
+					},
+					{
+						"time": 0.1833,
+						"value": 10.3,
+						"curve": [ 0.244, 10.3, 0.306, -8.53 ]
+					},
+					{ "time": 0.3667, "value": -46.19 }
+				],
+				"scalex": [
+					{
+						"value": 0.079,
+						"curve": [ 0.059, 0.708, 0.14, 1.523 ]
+					},
+					{ "time": 0.1833, "value": 1.757 },
+					{ "time": 0.3667, "value": 2.237 },
+					{ "time": 0.5167, "value": 2.349 }
+				],
+				"scaley": [
+					{
+						"value": 0.079,
+						"curve": [ 0.061, 0.993, 0.122, 1.45 ]
+					},
+					{
+						"time": 0.1833,
+						"value": 1.45,
+						"curve": [ 0.243, 1.45, 0.307, 1.004 ]
+					},
+					{ "time": 0.3667, "value": 0.111 }
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Shard8": {
+				"rotate": [
+					{},
+					{
+						"time": 0.45,
+						"value": 360,
+						"curve": [ 0.488, 270.79, 0.65, 272.96 ]
+					},
+					{ "time": 0.75, "value": 272.96 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.25, "value": -0.32 },
+					{ "time": 0.45 },
+					{ "time": 0.75, "value": -4.25 }
+				],
+				"translatey": [
+					{
+						"curve": [ 0.081, 17.43, 0.169, 26.15 ]
+					},
+					{
+						"time": 0.25,
+						"value": 26.15,
+						"curve": [ 0.316, 26.15, 0.384, 17.43 ]
+					},
+					{ "time": 0.45 },
+					{ "time": 0.5167, "value": 126.93 },
+					{ "time": 0.6167 },
+					{ "time": 0.6833, "value": 32.83 },
+					{ "time": 0.75 }
+				]
+			},
+			"Shard9": {
+				"rotate": [
+					{},
+					{
+						"time": 0.4,
+						"value": 360,
+						"curve": [ 0.438, 270.79, 0.598, 272.96 ]
+					},
+					{ "time": 0.7167, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.7167, "value": 4.55 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.5, "value": 44.45 },
+					{ "time": 0.5833, "value": -66.38 },
+					{ "time": 0.6333, "value": -13.83 },
+					{ "time": 0.7167, "value": -116.16 }
+				]
+			},
+			"Shard10": {
+				"rotate": [
+					{},
+					{
+						"time": 0.4167,
+						"value": 360,
+						"curve": [ 0.454, 270.79, 0.505, 272.96 ]
+					},
+					{ "time": 0.6167, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.4167 },
+					{ "time": 0.6167, "value": -2.84 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.4167 },
+					{ "time": 0.4833, "value": 25.89 },
+					{ "time": 0.5667, "value": -138.29 },
+					{ "time": 0.6167, "value": -177.01 }
+				]
+			},
+			"Shard11": {
+				"rotate": [
+					{},
+					{
+						"time": 0.45,
+						"value": 360,
+						"curve": [ 0.488, 270.79, 0.567, 272.96 ]
+					},
+					{ "time": 0.6667, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.45 },
+					{ "time": 0.6667, "value": 2.84 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.45 },
+					{ "time": 0.5, "value": 44.25 },
+					{ "time": 0.5833, "value": -38.72 },
+					{ "time": 0.6167 },
+					{ "time": 0.6667, "value": -38.72 }
+				]
+			},
+			"Shard12": {
+				"rotate": [
+					{},
+					{
+						"time": 0.4,
+						"value": 360,
+						"curve": [ 0.438, 270.79, 0.482, 272.96 ]
+					},
+					{ "time": 0.6, "value": 272.96 }
+				],
+				"translatex": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.6, "value": -2.28 }
+				],
+				"translatey": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "value": 94.03 },
+					{ "time": 0.5167 }
+				]
+			},
+			"Shard13": {
+				"rotate": [
+					{},
+					{
+						"time": 0.4,
+						"value": 360,
+						"curve": [ 0.438, 270.79, 0.598, 272.96 ]
+					},
+					{ "time": 0.7167, "value": 272.96 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.4, "value": 5.47 },
+					{ "time": 0.7167, "value": 10.94 }
+				],
+				"translatey": [
+					{
+						"curve": [ 0.066, 30.78, 0.134, 46.16 ]
+					},
+					{
+						"time": 0.2,
+						"value": 46.16,
+						"curve": [ 0.266, 46.16, 0.334, 30.78 ]
+					},
+					{ "time": 0.4 },
+					{ "time": 0.4833, "value": 126.93 },
+					{ "time": 0.5833 },
+					{ "time": 0.6333, "value": 32.83 },
+					{ "time": 0.7167 }
+				]
+			},
+			"Shard14": {
+				"rotate": [
+					{},
+					{
+						"time": 0.4167,
+						"value": 360,
+						"curve": [ 0.454, 270.79, 0.621, 272.96 ]
+					},
+					{ "time": 0.7333, "value": 272.96 }
+				],
+				"translatex": [
+					{},
+					{ "time": 0.25, "value": -4.21 },
+					{ "time": 0.4167, "value": -6.17 },
+					{ "time": 0.7333, "value": -12.34 }
+				],
+				"translatey": [
+					{
+						"curve": [ 0.081, 11.23, 0.119, 16.84 ]
+					},
+					{
+						"time": 0.2,
+						"value": 16.84,
+						"curve": [ 0.274, 16.84, 0.343, 11.23 ]
+					},
+					{ "time": 0.4167 },
+					{ "time": 0.5, "value": 126.93 },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "value": 32.83 },
+					{ "time": 0.7333 }
+				]
+			},
+			"Shards2": {
+				"translatex": [
+					{},
+					{ "time": 0.4167, "value": 30.13 }
+				],
+				"translatey": [
+					{
+						"value": -17.41,
+						"curve": [ 0.068, 11.7, 0.132, 26.26 ]
+					},
+					{
+						"time": 0.2,
+						"value": 26.26,
+						"curve": [ 0.268, 26.26, 0.348, -2.34 ]
+					},
+					{ "time": 0.4167, "value": -66.26 }
+				],
+				"scalex": [
+					{
+						"value": 0.079,
+						"curve": [ 0.066, 1.061, 0.152, 2.333 ]
+					},
+					{ "time": 0.2, "value": 2.697 },
+					{ "time": 0.4167, "value": 3.446 },
+					{ "time": 0.5833, "value": 3.621 }
+				],
+				"scaley": [
+					{
+						"value": 0.079,
+						"curve": [ 0.068, 1.505, 0.132, 2.218 ]
+					},
+					{
+						"time": 0.2,
+						"value": 2.218,
+						"curve": [ 0.266, 2.218, 0.35, 1.522 ]
+					},
+					{ "time": 0.4167, "value": 0.129 }
+				],
+				"shear": [
+					{}
+				]
+			}
+		}
+	}
+}
+}

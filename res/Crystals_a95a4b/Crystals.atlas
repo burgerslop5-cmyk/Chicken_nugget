@@ -1,0 +1,50 @@
+a95a4b3c1864ad86.png
+	size: 1432, 204
+	filter: Linear, Linear
+	scale: 0.5
+images/blue_crystals/blue_crystal_bits1
+	bounds: 1420, 189, 9, 9
+images/blue_crystals/blue_crystal_bits2
+	bounds: 1374, 180, 16, 18
+images/blue_crystals/blue_crystal_bits3
+	bounds: 1393, 185, 12, 13
+	offsets: 1, 0, 13, 13
+images/blue_crystals/huge_blue_crystals1
+	bounds: 3, 3, 156, 195
+images/blue_crystals/huge_blue_crystals2
+	bounds: 477, 52, 138, 146
+images/blue_crystals/huge_blue_crystals3
+	bounds: 162, 40, 158, 158
+	offsets: 0, 0, 159, 158
+images/blue_crystals/normal_blue_crystals
+	bounds: 729, 96, 91, 102
+images/blue_crystals/small_blue_crystals1
+	bounds: 1231, 122, 75, 76
+images/blue_crystals/small_blue_crystals2
+	bounds: 823, 99, 86, 99
+images/blue_crystals/small_blue_crystals3
+	bounds: 1071, 108, 79, 90
+images/green_crystals/green_crystals_bits
+	bounds: 1408, 188, 10, 9
+	rotate: 90
+images/green_crystals/green_crystals_shards1
+	bounds: 1333, 176, 22, 19
+	rotate: 90
+images/green_crystals/green_crystals_shards2
+	bounds: 1355, 178, 16, 20
+images/green_crystals/green_crystals_shards3
+	bounds: 1309, 173, 25, 21
+	offsets: 0, 1, 25, 22
+	rotate: 90
+images/green_crystals/huge_green_crystals
+	bounds: 323, 43, 151, 155
+	offsets: 0, 2, 151, 157
+images/green_crystals/normal_green_crystals
+	bounds: 618, 48, 150, 108
+	rotate: 90
+images/green_crystals/smalll_green_crystals1
+	bounds: 1153, 122, 75, 76
+images/green_crystals/smalll_green_crystals2
+	bounds: 912, 95, 77, 103
+images/green_crystals/smalll_green_crystals3
+	bounds: 992, 101, 76, 97

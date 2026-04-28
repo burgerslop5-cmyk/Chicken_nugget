@@ -1,0 +1,275 @@
+import "core:ao"
+import "ui"
+
+Nugget_Shape :: enum {
+    CIRCLE;
+    STAR;
+    HEART;
+}
+
+Nugget_Color :: enum {
+    RED;
+    YELLOW;
+    BLUE;
+}
+
+GEM_COUNT :: 5;
+GEM_REWARD :: 25;
+GEM_QUEST_COMPLETE_BONUS :: 50;
+MINIGAME_DURATION :: 15.0;
+MINIGAME_HIT_REWARD :: 2;
+MINIGAME_TARGET_LIFETIME :: 1.4;
+MINIGAME_GRID_COLS :: 4;
+MINIGAME_GRID_ROWS :: 3;
+MINIGAME_GRID_CELLS :: 12;
+
+ao_before_scene_load :: proc() {
+    Economy.register_currency("Coins", get_asset(Texture_Asset, "Gold Coin Icon_d3f0f3.png"));
+}
+
+ao_start :: proc() {
+}
+
+ao_update :: proc(dt: float) {
+}
+
+ao_late_update :: proc(dt: float) {
+}
+
+nugget_shape_texture :: proc(shape: Nugget_Shape) -> Texture_Asset {
+    switch shape {
+        case .CIRCLE: return get_asset(Texture_Asset, "shape_sphere_02a973.png");
+        case .STAR:   return get_asset(Texture_Asset, "Star Silver Outline 256_015352.png");
+        case .HEART:  return get_asset(Texture_Asset, "Shine_Heart_47919e.png");
+    }
+    return get_asset(Texture_Asset, "shape_sphere_02a973.png");
+}
+
+nugget_color_value :: proc(color: Nugget_Color) -> v4 {
+    switch color {
+        case .RED:    return {1.0, 0.30, 0.30, 1};
+        case .YELLOW: return {1.0, 0.85, 0.20, 1};
+        case .BLUE:   return {0.35, 0.55, 1.0, 1};
+    }
+    return {1, 1, 1, 1};
+}
+
+nugget_shape_name :: proc(shape: Nugget_Shape) -> string {
+    switch shape {
+        case .CIRCLE: return "Circle";
+        case .STAR:   return "Star";
+        case .HEART:  return "Heart";
+    }
+    return "Circle";
+}
+
+nugget_color_name :: proc(color: Nugget_Color) -> string {
+    switch color {
+        case .RED:    return "Red";
+        case .YELLOW: return "Yellow";
+        case .BLUE:   return "Blue";
+    }
+    return "Red";
+}
+
+Player :: class : Player_Base {
+    nugget_shape: Nugget_Shape;
+    nugget_color: Nugget_Color;
+
+    show_shop: bool;
+
+    gems_collected: [GEM_COUNT]bool;
+    quest_complete_bonus_given: bool;
+
+    minigame_active: bool;
+    minigame_time_left: float;
+    minigame_score: int;
+    minigame_active_cell: int;
+    minigame_target_lifetime: float;
+    minigame_rng: u64;
+
+    nugget_visual_entity: Entity;
+    last_applied_shape: Nugget_Shape;
+    last_applied_color: Nugget_Color;
+    visual_initialized: bool;
+
+    ao_start :: method() {
+        minigame_rng = rng_root_seed() ^ get_frame_number();
+
+        saved_shape := Save.get_int(this, "nugget_shape", 0);
+        saved_color := Save.get_int(this, "nugget_color", 0);
+        nugget_shape = saved_shape.(int).(Nugget_Shape);
+        nugget_color = saved_color.(int).(Nugget_Color);
+    }
+
+    ao_update :: method(dt: float) {
+        ensure_nugget_visual();
+        update_minigame(dt);
+    }
+
+    ao_late_update :: method(dt: float) {
+        if !this.is_local_or_server() return;
+
+        sync_nugget_visual_to_player_pos();
+
+        draw_hud(this);
+
+        if minigame_active {
+            draw_minigame_ui(this);
+        }
+
+        if show_shop {
+            draw_shop_ui(this);
+        }
+    }
+
+    ao_end :: method() {
+        if #alive(nugget_visual_entity) {
+            nugget_visual_entity.destroy();
+        }
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        if minigame_active return false;
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+        ensure_nugget_visual();
+        apply_nugget_appearance();
+    }
+
+    ensure_nugget_visual :: method() {
+        if visual_initialized && #alive(nugget_visual_entity) return;
+
+        e := Scene.create_entity();
+        e.set_local_position(entity.world_position + v2{0, 1.4});
+        e.set_local_scale({1.6, 1.6});
+        sr := e.add_component(Sprite_Renderer);
+        sr.layer = 5;
+        nugget_visual_entity = e;
+        visual_initialized = true;
+
+        last_applied_shape = nugget_shape;
+        last_applied_color = nugget_color;
+        apply_nugget_appearance();
+    }
+
+    sync_nugget_visual_to_player_pos :: method() {
+        if !#alive(nugget_visual_entity) return;
+        target := entity.world_position + v2{0, 1.4};
+        nugget_visual_entity.set_local_position(target);
+
+        if last_applied_shape != nugget_shape || last_applied_color != nugget_color {
+            apply_nugget_appearance();
+            last_applied_shape = nugget_shape;
+            last_applied_color = nugget_color;
+        }
+    }
+
+    apply_nugget_appearance :: method() {
+        if !#alive(nugget_visual_entity) return;
+        sr := nugget_visual_entity.get_component(Sprite_Renderer);
+        if sr == null return;
+        sr.set_texture(nugget_shape_texture(nugget_shape));
+        sr.color = nugget_color_value(nugget_color);
+    }
+
+    set_nugget_shape :: method(shape: Nugget_Shape) {
+        nugget_shape = shape;
+        Save.set_int(this, "nugget_shape", shape.(int).(s64));
+        apply_nugget_appearance();
+    }
+
+    set_nugget_color :: method(color: Nugget_Color) {
+        nugget_color = color;
+        Save.set_int(this, "nugget_color", color.(int).(s64));
+        apply_nugget_appearance();
+    }
+
+    collect_gem :: method(gem_id: int) {
+        if gem_id < 0 || gem_id >= GEM_COUNT return;
+        if gems_collected[gem_id] return;
+        gems_collected[gem_id] = true;
+
+        Economy.deposit_currency(this, "Coins", GEM_REWARD.(s64));
+
+        all := true;
+        for i: 0..GEM_COUNT - 1 {
+            if !gems_collected[i] all = false;
+        }
+        if all && !quest_complete_bonus_given {
+            quest_complete_bonus_given = true;
+            Economy.deposit_currency(this, "Coins", GEM_QUEST_COMPLETE_BONUS.(s64));
+        }
+    }
+
+    gems_collected_count :: method() -> int {
+        n := 0;
+        for i: 0..GEM_COUNT - 1 {
+            if gems_collected[i] n += 1;
+        }
+        return n;
+    }
+
+    start_minigame :: method() {
+        if minigame_active return;
+        minigame_active = true;
+        minigame_time_left = MINIGAME_DURATION;
+        minigame_score = 0;
+        spawn_new_minigame_target();
+    }
+
+    spawn_new_minigame_target :: method() {
+        new_cell := rng_range_int(ref minigame_rng, 0, MINIGAME_GRID_CELLS - 1);
+        if new_cell == minigame_active_cell {
+            new_cell = (new_cell + 1) % MINIGAME_GRID_CELLS;
+        }
+        minigame_active_cell = new_cell;
+        minigame_target_lifetime = MINIGAME_TARGET_LIFETIME;
+    }
+
+    update_minigame :: method(dt: float) {
+        if !minigame_active return;
+        minigame_time_left -= dt;
+        minigame_target_lifetime -= dt;
+
+        if minigame_target_lifetime <= 0 {
+            spawn_new_minigame_target();
+        }
+
+        if minigame_time_left <= 0 {
+            end_minigame();
+        }
+    }
+
+    end_minigame :: method() {
+        if !minigame_active return;
+        minigame_active = false;
+        if minigame_score > 0 {
+            payout := minigame_score.(s64) * MINIGAME_HIT_REWARD.(s64);
+            Economy.deposit_currency(this, "Coins", payout);
+
+            desc := SFX.default_sfx_desc();
+            desc.entity_to_follow = entity.id;
+            desc.volume = 0.6;
+            SFX.play(get_asset(SFX_Asset, "win_0a320f.wav"), desc);
+        }
+    }
+
+    register_minigame_hit :: method() {
+        if !minigame_active return;
+        minigame_score += 1;
+        spawn_new_minigame_target();
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.4;
+        desc.speed_perturb = 0.15;
+        SFX.play(get_asset(SFX_Asset, "EvilNintendo_coin-coin_collect_b70e2b.wav"), desc);
+    }
+}
