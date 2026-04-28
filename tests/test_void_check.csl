@@ -1,0 +1,20 @@
+test_void_hidden_at_left_edge :: proc() {
+    Test.teleport({-8, 0});
+    Test.wait_seconds(1.5);
+    Test.screenshot("edge_left");
+    Test.assert_player_near("at left edge", {-8, 0}, 2.0);
+}
+
+test_void_hidden_at_right_edge :: proc() {
+    Test.teleport({8, 0});
+    Test.wait_seconds(1.5);
+    Test.screenshot("edge_right");
+    Test.assert_player_near("at right edge", {8, 0}, 2.0);
+}
+
+test_void_hidden_at_bottom_edge :: proc() {
+    Test.teleport({0, -5});
+    Test.wait_seconds(1.5);
+    Test.screenshot("edge_bottom");
+    Test.assert_player_near("at bottom edge", {0, -5}, 2.0);
+}

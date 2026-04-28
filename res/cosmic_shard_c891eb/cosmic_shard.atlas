@@ -1,0 +1,33 @@
+c891eb4725c9b513.png
+	size: 584, 584
+	filter: Linear, Linear
+Cosmic Shard Generator/Crystal
+	bounds: 2, 247, 243, 333
+Cosmic Shard Generator/Crystal_broken
+	bounds: 2, 30, 218, 215
+	offsets: 1, 1, 220, 217
+Cosmic Shard Generator/Crystal_damaged
+	bounds: 247, 247, 243, 333
+Cosmic Shard Generator/Effect_floor
+	bounds: 222, 123, 172, 122
+Cosmic Shard Generator/bright_01
+	bounds: 492, 410, 42, 42
+	offsets: 3, 3, 47, 48
+Cosmic Shard Generator/bright_02
+	bounds: 492, 454, 57, 58
+	offsets: 3, 3, 63, 63
+Cosmic Shard Generator/bright_03
+	bounds: 492, 514, 63, 66
+	offsets: 3, 3, 68, 72
+Cosmic Shard Generator/broken_piece_01
+	bounds: 396, 123, 148, 122
+	offsets: 1, 1, 150, 124
+Cosmic Shard Generator/broken_piece_02
+	bounds: 393, 5, 141, 116
+	offsets: 1, 1, 143, 118
+Cosmic Shard Generator/broken_piece_03
+	bounds: 2, 2, 87, 26
+	offsets: 1, 1, 90, 28
+Cosmic Shard Generator/broken_piece_04
+	bounds: 222, 5, 169, 116
+	offsets: 1, 1, 171, 118

@@ -1,0 +1,27 @@
+Gem_Pickup :: class : Interactable {
+    is_picked_up: bool;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Collect Gem");
+        this.required_hold_time = 0.4;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if is_picked_up return false;
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if is_picked_up return;
+        is_picked_up = true;
+        player.gems_collected += 1;
+        Economy.deposit_currency(player, "Coins", COIN_REWARD_PER_GEM.(s64));
+        if player.gems_collected >= GEMS_TO_COLLECT {
+            Notifier.notify(player, "Quest complete! All gems found!");
+        } else {
+            Notifier.notify(player, format_string("Gem collected! % / %", {player.gems_collected, GEMS_TO_COLLECT}));
+        }
+        entity.destroy();
+    }
+}

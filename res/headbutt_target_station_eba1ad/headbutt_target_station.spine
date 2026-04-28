@@ -1,0 +1,355 @@
+{
+"skeleton": { "hash": "Xls9fPr9osg", "spine": "4.0.64", "x": -59.89, "y": -112, "width": 141, "height": 224 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "hb_ground", "parent": "root", "length": 96.04, "rotation": 91.51, "x": 23.65, "y": -59.44 },
+	{ "name": "headbutt_target", "parent": "hb_ground", "rotation": -91.51, "x": 59.77, "y": 11.48 },
+	{ "name": "fx", "parent": "root" },
+	{ "name": "dust/dust particle", "parent": "fx", "x": 180.71, "y": -123.5 },
+	{ "name": "dust/dust particle 4", "parent": "fx", "x": 314.12, "y": -120.69 },
+	{ "name": "dust/dust particle 5", "parent": "fx", "x": 458.46, "y": -120.69 },
+	{ "name": "dust/DustSmall", "parent": "fx", "x": 50.1, "y": -138.88 },
+	{ "name": "dust/dust_cloudA", "parent": "fx", "x": -93.74, "y": -163.18 },
+	{ "name": "dust/dust_cloudB", "parent": "fx", "x": -313.39, "y": -174.09 },
+	{ "name": "dust/dust_cloudC", "parent": "fx", "x": -533.51, "y": -201.2 }
+],
+"slots": [
+	{ "name": "dust/dust_cloudA", "bone": "dust/dust_cloudA" },
+	{ "name": "dust/dust_cloudB", "bone": "dust/dust_cloudB" },
+	{ "name": "dust/dust_cloudC", "bone": "dust/dust_cloudC" },
+	{ "name": "headbutt_target", "bone": "headbutt_target", "attachment": "Side/BABY105_HT_Headbutt_Target_Side" },
+	{ "name": "dust/dust particle 5", "bone": "dust/dust particle 5" },
+	{ "name": "dust/dust particle", "bone": "dust/dust particle" },
+	{ "name": "dust/dust particle 4", "bone": "dust/dust particle 4" },
+	{ "name": "dust/DustSmall", "bone": "dust/DustSmall" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"dust/dust particle": {
+				"dust/dust particle": { "width": 83, "height": 73 }
+			},
+			"dust/dust particle 4": {
+				"dust/dust particle 4": { "width": 110, "height": 108 }
+			},
+			"dust/dust particle 5": {
+				"dust/dust particle 5": { "width": 123, "height": 106 }
+			},
+			"dust/DustSmall": {
+				"dust/DustSmall": { "width": 53, "height": 66 }
+			},
+			"dust/dust_cloudA": {
+				"dust/dust_cloudA": { "width": 201, "height": 181 }
+			},
+			"dust/dust_cloudB": {
+				"dust/dust_cloudB": { "width": 179, "height": 209 }
+			},
+			"dust/dust_cloudC": {
+				"dust/dust_cloudC": { "width": 127, "height": 131 }
+			},
+			"headbutt_target": {
+				"Front/BABY105_HT_Headbutt_Target_Front": { "x": -10.11, "width": 241, "height": 200 },
+				"Side/BABY105_HT_Headbutt_Target_Side": { "width": 141, "height": 224 }
+			}
+		}
+	}
+],
+"animations": {
+	"hit_front": {
+		"slots": {
+			"dust/dust particle": {
+				"rgba": [
+					{ "time": 0.125, "color": "ffffffff" },
+					{ "time": 0.25, "color": "ffffff18" }
+				],
+				"attachment": [
+					{ "time": 0.0417, "name": "dust/dust particle" },
+					{ "time": 0.25, "name": null }
+				]
+			},
+			"dust/dust_cloudA": {
+				"rgba": [
+					{ "time": 0.125, "color": "ffffffff" },
+					{ "time": 0.25, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.0417, "name": "dust/dust_cloudA" }
+				]
+			},
+			"dust/dust_cloudB": {
+				"rgba": [
+					{ "time": 0.125, "color": "ffffffff" },
+					{ "time": 0.25, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.0417, "name": "dust/dust_cloudB" },
+					{ "time": 0.25, "name": null }
+				]
+			},
+			"headbutt_target": {
+				"attachment": [
+					{ "name": "Front/BABY105_HT_Headbutt_Target_Front" }
+				]
+			}
+		},
+		"bones": {
+			"hb_ground": {
+				"rotate": [
+					{},
+					{
+						"time": 0.0417,
+						"value": 4.29,
+						"curve": [ 0.083, 4.29, 0.125, -17.37 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -17.37,
+						"curve": [ 0.208, -17.37, 0.25, 0 ]
+					},
+					{ "time": 0.2917 }
+				],
+				"scale": [
+					{},
+					{
+						"time": 0.0417,
+						"x": 0.899,
+						"y": 1.356,
+						"curve": [ 0.083, 0.899, 0.125, 1, 0.083, 1.356, 0.125, 1 ]
+					},
+					{
+						"time": 0.1667,
+						"curve": [ 0.208, 1, 0.25, 0.926, 0.208, 1, 0.25, 1.103 ]
+					},
+					{
+						"time": 0.2917,
+						"x": 0.926,
+						"y": 1.103,
+						"curve": [ 0.333, 0.926, 0.375, 1, 0.333, 1.103, 0.375, 1 ]
+					},
+					{ "time": 0.4167 }
+				]
+			},
+			"dust/dust_cloudA": {
+				"rotate": [
+					{ "time": 0.0417 },
+					{ "time": 0.25, "value": -60.3 }
+				],
+				"translate": [
+					{
+						"time": 0.0417,
+						"x": -12.37,
+						"y": 170.14,
+						"curve": [ 0.111, -70.49, 0.181, -99.55, 0.111, 296.5, 0.181, 359.69 ]
+					},
+					{ "time": 0.25, "x": -99.55, "y": 359.69 }
+				]
+			},
+			"dust/dust_cloudB": {
+				"rotate": [
+					{ "time": 0.0417 },
+					{ "time": 0.25, "value": -46.32 }
+				],
+				"translate": [
+					{
+						"time": 0.0417,
+						"x": 426.9,
+						"y": 179.42,
+						"curve": [ 0.111, 508.83, 0.181, 549.79, 0.111, 294.54, 0.181, 352.09 ]
+					},
+					{ "time": 0.25, "x": 549.79, "y": 352.09 }
+				]
+			},
+			"dust/dust particle": {
+				"translate": [
+					{
+						"time": 0.0417,
+						"x": -162,
+						"y": 175.5,
+						"curve": [ 0.07, -60.09, 0.222, -149.67, 0.07, 211.62, 0.222, 424.33 ]
+					},
+					{ "time": 0.25, "x": -76.97, "y": 450.1 }
+				]
+			}
+		}
+	},
+	"hit_side": {
+		"slots": {
+			"dust/dust particle": {
+				"rgba": [
+					{ "time": 0.125, "color": "ffffffff" },
+					{ "time": 0.2917, "color": "ffffff2e" }
+				],
+				"attachment": [
+					{ "time": 0.0417, "name": "dust/dust particle" },
+					{ "time": 0.2917, "name": null }
+				]
+			},
+			"dust/dust particle 4": {
+				"rgba": [
+					{ "time": 0.1667, "color": "ffffffff" },
+					{ "time": 0.3333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.0417, "name": "dust/dust particle 4" },
+					{ "time": 0.3333, "name": null }
+				]
+			},
+			"dust/dust particle 5": {
+				"rgba": [
+					{ "time": 0.125, "color": "ffffffff" },
+					{ "time": 0.25, "color": "ffffff11" }
+				],
+				"attachment": [
+					{ "time": 0.0417, "name": "dust/dust particle 5" },
+					{ "time": 0.25, "name": null }
+				]
+			},
+			"dust/dust_cloudC": {
+				"rgba": [
+					{ "time": 0.125, "color": "ffffffff" },
+					{ "time": 0.2917, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.0417, "name": "dust/dust_cloudC" },
+					{ "time": 0.3333, "name": null }
+				]
+			}
+		},
+		"bones": {
+			"hb_ground": {
+				"rotate": [
+					{},
+					{
+						"time": 0.0417,
+						"value": 4.29,
+						"curve": [ 0.083, 4.29, 0.125, -17.37 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -17.37,
+						"curve": [ 0.208, -17.37, 0.25, 0 ]
+					},
+					{ "time": 0.2917 }
+				],
+				"scale": [
+					{},
+					{
+						"time": 0.0417,
+						"x": 0.899,
+						"y": 1.356,
+						"curve": [ 0.083, 0.899, 0.125, 1, 0.083, 1.356, 0.125, 1 ]
+					},
+					{
+						"time": 0.1667,
+						"curve": [ 0.208, 1, 0.25, 0.926, 0.208, 1, 0.25, 1.103 ]
+					},
+					{
+						"time": 0.2917,
+						"x": 0.926,
+						"y": 1.103,
+						"curve": [ 0.333, 0.926, 0.375, 1, 0.333, 1.103, 0.375, 1 ]
+					},
+					{ "time": 0.4167 }
+				]
+			},
+			"dust/dust particle": {
+				"rotate": [
+					{
+						"time": 0.0417,
+						"curve": [ 0.097, -106.24, 0.236, -81.01 ]
+					},
+					{ "time": 0.2917, "value": -81.01 }
+				],
+				"translate": [
+					{
+						"time": 0.0417,
+						"x": -125.65,
+						"y": 80.5,
+						"curve": [ 0.086, -40.63, 0.226, -61.52, 0.086, 26.06, 0.226, 84.54 ]
+					},
+					{ "time": 0.2917, "x": -31.62, "y": 93.62 }
+				]
+			},
+			"dust/dust particle 4": {
+				"rotate": [
+					{
+						"time": 0.0417,
+						"curve": [ 0.139, -100.64, 0.236, -150.97 ]
+					},
+					{ "time": 0.3333, "value": -150.97 }
+				],
+				"translate": [
+					{
+						"time": 0.0417,
+						"x": -283.59,
+						"y": 167.66,
+						"curve": [ 0.139, -217.9, 0.236, -185.06, 0.139, 286.69, 0.236, 346.2 ]
+					},
+					{ "time": 0.3333, "x": -185.06, "y": 346.2 }
+				]
+			},
+			"dust/dust particle 5": {
+				"rotate": [
+					{
+						"time": 0.0417,
+						"curve": [ 0.111, -20.56, 0.181, -30.84 ]
+					},
+					{ "time": 0.25, "value": -30.84 }
+				],
+				"translate": [
+					{
+						"time": 0.0417,
+						"x": -504.24,
+						"y": 120.65,
+						"curve": [ 0.111, -524.86, 0.181, -488.49, 0.111, 295.94, 0.181, 284.39 ]
+					},
+					{ "time": 0.25, "x": -488.49, "y": 284.39 }
+				],
+				"scale": [
+					{
+						"time": 0.0417,
+						"curve": [ 0.111, 0.87, 0.181, 0.804, 0.111, 0.87, 0.181, 0.804 ]
+					},
+					{ "time": 0.25, "x": 0.804, "y": 0.804 }
+				]
+			},
+			"dust/dust_cloudC": {
+				"rotate": [
+					{
+						"time": 0.0417,
+						"curve": [ 0.125, -21.49, 0.208, -32.24 ]
+					},
+					{ "time": 0.2917, "value": -32.24 }
+				],
+				"translate": [
+					{
+						"time": 0.0417,
+						"x": 573.76,
+						"y": 195.75,
+						"curve": [ 0.111, 773.15, 0.223, 753.73, 0.111, 221.82, 0.223, 231 ]
+					},
+					{ "time": 0.2917, "x": 786.3, "y": 235.25 }
+				]
+			}
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "dust/dust particle 4", "offset": -3 }
+				]
+			}
+		]
+	},
+	"idle_front": {
+		"slots": {
+			"headbutt_target": {
+				"attachment": [
+					{ "name": "Front/BABY105_HT_Headbutt_Target_Front" }
+				]
+			}
+		}
+	},
+	"idle_side": {}
+}
+}

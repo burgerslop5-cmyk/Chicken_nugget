@@ -1,0 +1,48 @@
+test_player_spawns_and_hud_visible :: proc() {
+    Test.teleport({0, 0});
+    Test.wait_seconds(1.0);
+    Test.assert_player_near("player at origin", {0, 0}, 1.0);
+    Test.screenshot("hud_initial");
+}
+
+test_shape_pedestal_changes_shape :: proc() {
+    Test.teleport({-4.5, 0.5});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("can use star pedestal", "ShapePedestal_Star");
+    Test.interact_with("ShapePedestal_Star");
+    Test.wait_seconds(0.6);
+    Test.screenshot("after_star_shape_select");
+}
+
+test_color_pedestal_changes_color :: proc() {
+    Test.teleport({4.5, 0.5});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("can use yellow pedestal", "ColorPedestal_Yellow");
+    Test.interact_with("ColorPedestal_Yellow");
+    Test.wait_seconds(0.6);
+    Test.screenshot("after_yellow_color_select");
+}
+
+test_gem_pickup_awards_coins :: proc() {
+    Test.teleport({-7, 4});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("can collect Gem_1", "Gem_1");
+    Test.interact_with("Gem_1");
+    Test.wait_seconds(1.0);
+    Test.assert_entity_not_exists("gem destroyed", "Gem_1");
+}
+
+test_mini_game_starts_and_scores :: proc() {
+    Test.teleport({6, -3});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("can use mini game target", "MiniGame_Target");
+    Test.interact_with("MiniGame_Target");
+    Test.wait_seconds(0.5);
+    Test.interact_with("MiniGame_Target");
+    Test.wait_seconds(0.3);
+    Test.interact_with("MiniGame_Target");
+    Test.wait_seconds(0.3);
+    Test.interact_with("MiniGame_Target");
+    Test.wait_seconds(0.3);
+    Test.screenshot("mini_game_in_progress");
+}

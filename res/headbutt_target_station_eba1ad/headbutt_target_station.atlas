@@ -1,0 +1,34 @@
+eba1adc7e560fa5e.png
+	size: 508, 508
+	filter: Linear, Linear
+Front/BABY105_HT_Headbutt_Target_Front
+	bounds: 6, 303, 238, 198
+	offsets: 1, 1, 241, 200
+Side/BABY105_HT_Headbutt_Target_Side
+	bounds: 250, 362, 139, 221
+	offsets: 1, 2, 141, 224
+	rotate: 90
+dust/DustSmall
+	bounds: 211, 122, 51, 65
+	offsets: 1, 1, 53, 66
+	rotate: 90
+dust/dust particle
+	bounds: 247, 35, 81, 71
+	offsets: 1, 1, 83, 73
+	rotate: 90
+dust/dust particle 4
+	bounds: 6, 6, 108, 106
+	offsets: 1, 1, 110, 108
+dust/dust particle 5
+	bounds: 120, 8, 121, 104
+	offsets: 1, 1, 123, 106
+dust/dust_cloudA
+	bounds: 6, 118, 199, 179
+	offsets: 1, 1, 201, 181
+dust/dust_cloudB
+	bounds: 250, 179, 177, 208
+	offsets: 1, 1, 179, 209
+	rotate: 90
+dust/dust_cloudC
+	bounds: 324, 44, 125, 129
+	offsets: 1, 1, 127, 131

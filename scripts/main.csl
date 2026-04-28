@@ -1,0 +1,82 @@
+import "core:ao"
+
+Nugget_Shape :: enum {
+    CIRCLE;
+    STAR;
+    HEART;
+}
+
+Nugget_Color :: enum {
+    RED;
+    YELLOW;
+    BLUE;
+}
+
+GEMS_TO_COLLECT :: 5;
+COIN_REWARD_PER_GEM :: 25;
+MINI_GAME_DURATION :: 15.0;
+MINI_GAME_COIN_PER_HIT :: 5;
+
+ao_before_scene_load :: proc() {
+    coin_icon := get_asset(Texture_Asset, "$AO/ui/kit/Icons/coin/coin_icon.png");
+    Economy.register_currency("Coins", coin_icon);
+}
+
+ao_start :: proc() {}
+ao_update :: proc(dt: float) {}
+ao_late_update :: proc(dt: float) {}
+
+Player :: class : Player_Base {
+    nugget_shape: Nugget_Shape;
+    nugget_color: Nugget_Color;
+    gems_collected: int;
+    nugget_entity: Entity;
+
+    mini_game_active: bool;
+    mini_game_time_left: float;
+    mini_game_score: int;
+    mini_game_target: Entity;
+
+    ao_start :: method() {
+        nugget_shape = .CIRCLE;
+        nugget_color = .RED;
+        gems_collected = 0;
+        camera.size = 4.5;
+        spawn_nugget_visual(this);
+    }
+
+    ao_update :: method(dt: float) {
+        clamp_to_map(this);
+        if mini_game_active {
+            mini_game_time_left -= dt;
+            if mini_game_time_left <= 0 {
+                end_mini_game(this);
+            }
+        }
+    }
+
+    ao_late_update :: method(dt: float) {
+        update_nugget_visual(this);
+        if is_local_or_server() {
+            draw_hud(this);
+            if mini_game_active {
+                draw_mini_game_ui(this);
+            }
+        }
+    }
+
+    ao_end :: method() {
+        if #alive(nugget_entity) nugget_entity.destroy();
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+    }
+}
