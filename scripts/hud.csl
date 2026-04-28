@@ -1,0 +1,28 @@
+draw_hud :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+
+    bar := UIK.layout_row();
+    bar.padding = v4{8, 16, 8, 16};
+    bar.gap = 14;
+    bar.cross_align = .CENTER;
+    UIK.panel_begin(bar);
+
+    UIK.currency(g_coin_icon, Economy.get_balance(player, "Coins"), UIK.text_body());
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    gems := player.gem_count();
+    quest_label := format_string("Gems % / %", {gems, GEM_COUNT.(s64)});
+    if player.quest_complete {
+        quest_label = format_string("Gems % / % (Complete!)", {gems, GEM_COUNT.(s64)});
+    }
+    UIK.text(quest_label, UIK.text_body());
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    nugget_label := format_string("Nugget: % %", {nugget_color_name(player.nugget_color), nugget_shape_name(player.nugget_shape)});
+    UIK.text(nugget_label, UIK.text_body());
+
+    UIK.panel_end();
+    UIK.end();
+}

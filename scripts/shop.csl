@@ -1,0 +1,113 @@
+Shop_Interactable :: class : Interactable {
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Customize Nuggets");
+        this.required_hold_time = 0;
+        if radius <= 0 { radius = 3.0; }
+        if prompt_offset.x == 0 && prompt_offset.y == 0 {
+            prompt_offset = {0, 1.5};
+        }
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return !player.show_shop_ui;
+    }
+
+    on_interact :: method(player: Player) {
+        player.show_shop_ui = true;
+    }
+}
+
+draw_shop_ui :: proc(player: Player) {
+    UIK.begin(UIK.modal(UIK.rect_window(), 15));
+
+    shell := UIK.panel_modal(.YELLOW_WITH_FOOTER);
+    shell.gap = 0;
+    UIK.panel_begin(shell);
+
+    title_desc := UIK.title_area_desc("Nugget Shop");
+    exit_h := UIK.title_area(title_desc);
+
+    body := UIK.layout_column();
+    body.width = UIK.flex(1);
+    body.height = UIK.flex(1);
+    body.padding = v4{16, 24, 16, 24};
+    body.gap = 12;
+    body.show_background = false;
+    UIK.panel_begin(body);
+
+    preview := UIK.layout_centered(UIK.flex(1), UIK.pixels(160));
+    UIK.panel_begin(preview);
+    color_disc := UIK.panel_styled(.MODAL_WHITE);
+    color_disc.width = UIK.pixels(150);
+    color_disc.height = UIK.pixels(150);
+    color_disc.padding = v4{20, 20, 20, 20};
+    color_disc.tint = nugget_color_v4(player.nugget_color);
+    color_disc.cross_align = .CENTER;
+    color_disc.main_align = .CENTER;
+    UIK.panel_begin(color_disc);
+    UIK.image_fitted(nugget_shape_texture(player.nugget_shape), UIK.image_desc(.CONTAIN));
+    UIK.panel_end();
+    UIK.panel_end();
+
+    UIK.divider();
+
+    UIK.text("Choose Shape", UIK.text_title());
+
+    shape_row := UIK.layout_row(UIK.flex(1), UIK.pixels(110), 10);
+    UIK.panel_begin(shape_row);
+
+    shape_handles: [3]UIK.Interact_Handle;
+    for i: 0..NUGGET_SHAPE_COUNT-1 {
+        bg : UIK.Panel_Background_Kind = .BUTTON_BASIC_GREY;
+        if player.nugget_shape == i { bg = .BUTTON_BASIC_GREEN; }
+        d := UIK.widget_desc_button_default(bg);
+        d.panel.width = UIK.flex(1);
+        d.panel.height = UIK.pixels(110);
+        d.panel.padding = v4{14, 14, 14, 14};
+        shape_handles[i] = UIK.icon_button(format_string("shape_%", {i}), nugget_shape_texture(i), d);
+    }
+    UIK.panel_end();
+
+    UIK.spacer(UIK.pixels(1), UIK.pixels(6));
+
+    UIK.text("Choose Color", UIK.text_title());
+
+    color_row := UIK.layout_row(UIK.flex(1), UIK.pixels(80), 10);
+    UIK.panel_begin(color_row);
+
+    color_handles: [3]UIK.Interact_Handle;
+    for i: 0..NUGGET_COLOR_COUNT-1 {
+        bg : UIK.Panel_Background_Kind = .BUTTON_BASIC_GREY;
+        if i == 0 { bg = .BUTTON_BASIC_RED; }
+        if i == 1 { bg = .BUTTON_BASIC_YELLOW1; }
+        if i == 2 { bg = .BUTTON_BASIC_BLUE; }
+        d := UIK.widget_desc_button_default(bg);
+        d.panel.width = UIK.flex(1);
+        d.panel.height = UIK.pixels(80);
+        label := nugget_color_name(i);
+        if player.nugget_color == i { label = format_string("> % <", {label}); }
+        color_handles[i] = UIK.button(format_string("color_%", {i}), label, d);
+    }
+    UIK.panel_end();
+
+    UIK.panel_end();
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(exit_h) {
+        player.show_shop_ui = false;
+    }
+    for i: 0..NUGGET_SHAPE_COUNT-1 {
+        if UIK.clicked(shape_handles[i]) {
+            player.nugget_shape = i;
+            Save.set_int(player, "nugget_shape", i);
+        }
+    }
+    for i: 0..NUGGET_COLOR_COUNT-1 {
+        if UIK.clicked(color_handles[i]) {
+            player.nugget_color = i;
+            Save.set_int(player, "nugget_color", i);
+        }
+    }
+}
